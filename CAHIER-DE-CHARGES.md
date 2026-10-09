@@ -1,6 +1,6 @@
 # Cahier de charges : [Titre du récit]
 
-**Équipe** : [Prénom Nom], [Prénom Nom]
+**Équipe** : Jérémy Thériault, Zackary Warren
 **Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
 **Storyboard Figma** : [lien]
 
