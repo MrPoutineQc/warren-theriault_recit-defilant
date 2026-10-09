@@ -3,7 +3,7 @@
 - Lien : https://www.firewatchgame.com/
 - Adaptation : J'aimerais utilisé l'effet parallaxe de plusieurs illustration qui scroll à des vitesses différentes. 
 
-### Idée 1
+### Idée 2
 **The bear and his scarf**
 - Lien : https://thebearandhisscarf.com/
 - Adaptation : J'aime beaucoup l'effet de transition entre les éléments que j'aimerais utiliser comme un effet flashback ou saut temporel. 
