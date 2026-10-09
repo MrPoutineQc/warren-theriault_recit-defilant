@@ -4,7 +4,7 @@
 <br>
 **Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
 <br>
-**Storyboard Figma** : https://www.figma.com/design/MPueMIe05vCUgoZEfyo5mG/Storyboard-r%C3%A9cit-d%C3%A9filant?node-id=0-1&t=HUPBzmfMWtD3rKZI-1
+**Storyboard Figma** : https://www.figma.com/design/MPueMIe05vCUgoZEfyo5mG
 
 
 ## 1. Le concept
