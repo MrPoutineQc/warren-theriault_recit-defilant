@@ -2,7 +2,7 @@
 
 **Équipe** : Jérémy Thériault, Zackary Warren
 <br>
-**Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
+**Thème** : Espace - explicatif
 <br>
 **Storyboard Figma** : https://www.figma.com/design/MPueMIe05vCUgoZEfyo5mG
 
