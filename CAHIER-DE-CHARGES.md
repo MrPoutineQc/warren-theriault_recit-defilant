@@ -88,10 +88,10 @@ Médias animables choisis :
 
 [Pour chaque outil, 1 ou 2 phrases : pourquoi lui, pour ce projet.]
 
-- **GSAP + ScrollTrigger** : [...]
-- **Vue.js (CDN)** : [...]
-- **Hébergement** : [...]
-- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : [...]
+- **GSAP + ScrollTrigger** : GSAP nous permettra de créer des animations fluides en harmonie avec notre projet, tandis que son extension ScrollTrigger nous aidera à rendre le site dynamique en déclenchant des animations au défilement de la page.
+- **Vue.js (CDN)** : [Aucune connaissance de cette outils encore]
+- **Hébergement** : Le site sera hébergé sur GitHub Pages, une solution simple et gratuite permettant d’héberger des projets web légers comme celui que nous allons créer.
+- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : Nous allons utiliser Chart.js pour générer des graphiques lors de notre 5ème chapitre sur le trou noir. Nous allons aussi nous servir de particles.js par Vincent Garreau, une librairie permettant de créer toute sorte de particule, ce qui nous permettra de générer des étoiles qui flottent ou bien les particules présentes lors du chapitre 6 à la frontière de l'infini.
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
