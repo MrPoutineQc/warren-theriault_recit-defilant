@@ -26,12 +26,12 @@ Le voyage commence sur Terre, puis monte vers la Lune avant de s'éloigner pour 
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | Le grand départ : à la découverte de l’Univers | On découvre l'histoire de la terre. | Fermeture des portes du SAS | GSAP + ScrollTrigger | [Ex. Image en calques, 3 plans] | À determiner |
-| 2 | Sur la Lune : les secrets de la gravité | Les fonctions de la lune pour la terre. | Personnage qui marche sur la lune | GSAP + ScrollTrigger | À determiner | À determiner |
-| 3 | Le royaume du Soleil : notre système solaire | À quoi sert notre système solaire. | Défilement de gauche à droite. Nous allons peut-être également ajouter la possibilité de cliquer sur une planète pour zoomer dessus et afficher ses détails | GSAP + ScrollTrigger | À determiner | À determiner |
-| 4 | La cité des étoiles : naissance des galaxies | C'est quoi une galaxie. | La galaxie tourne sur elle-même en effectuant un zoom-out.  | GSAP + ScrollTrigger | À determiner | À determiner |
-| 5 | Le mystère des trous noirs | La création d'un trou noir et sa physique. | Des graphiques de statistiques avec des formules mathématiques | GSAP + ScrollTrigger | À determiner | À determiner |
-| 6 |  Aux frontières de l’infini : les origines de l’Univers | L'immensité de l'univers | Effet de particule interactif sur l'arrière plan | GSAP + ScrollTrigger | À determiner | À determiner |
+| 1 | Le grand départ : à la découverte de l’Univers | On découvre l'histoire de la terre. | Fermeture des portes du SAS | GSAP + ScrollTrigger | [Ex. Image en calques, 3 plans] | Jérémy |
+| 2 | Sur la Lune : les secrets de la gravité | Les fonctions de la lune pour la terre. | Personnage qui marche sur la lune | GSAP + ScrollTrigger | À determiner | Jérémy |
+| 3 | Le royaume du Soleil : notre système solaire | À quoi sert notre système solaire. | Défilement de gauche à droite. Nous allons peut-être également ajouter la possibilité de cliquer sur une planète pour zoomer dessus et afficher ses détails | GSAP + ScrollTrigger | À determiner | Jérémy |
+| 4 | La cité des étoiles : naissance des galaxies | C'est quoi une galaxie. | La galaxie tourne sur elle-même en effectuant un zoom-out.  | GSAP + ScrollTrigger | À determiner | Zackary |
+| 5 | Le mystère des trous noirs | La création d'un trou noir et sa physique. | Des graphiques de statistiques avec des formules mathématiques | GSAP + ScrollTrigger | À determiner | Zackary |
+| 6 |  Aux frontières de l’infini : les origines de l’Univers | L'immensité de l'univers | Effet de particule interactif sur l'arrière plan | GSAP + ScrollTrigger | À determiner | Zackary |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
@@ -39,14 +39,14 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 
 | Élément | Responsable | Ce que ça comprend |
 |---|---|---|
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Média animable 1 : [format] | [Prénom] | Préparation et intégration |
-| Média animable 2 : [format] | [Prénom] | Préparation et intégration |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom] | |
-| *Fetch* externe et dataviz | [Prénom] | |
-| Chargement des chapitres (JSON) | [Prénom] | |
-| Structure commune (HTML, CSS de base, mise en page) | [Ensemble ou Prénom] | |
+| Chapitres 1,2,3 | Jérémy | Contenu, intégration, animations |
+| Chapitres 4,5,6 | Zackary | Contenu, intégration, animations |
+| Média animable 1 : SVG | Jérémy | Préparation et intégration |
+| Média animable 2 : SVG | Zackary | Préparation et intégration |
+| Composant Vue : barre de progression et navigateur de chapitres si le temps le permet | Zackary | |
+| *Fetch* externe et dataviz | Jérémy | |
+| Chargement des chapitres (JSON) | Jérémy | |
+| Structure commune (HTML, CSS de base, mise en page) | Ensemble | |
 
 ## 5. Le modèle de données
 
@@ -63,14 +63,14 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 }
 ```
 
-[Ajoutez ou retirez des propriétés selon vos besoins, et expliquez en 1 ou 2 phrases vos choix.]
+***Le modèle de données sera mis à jour lorsque nous allons être rendus à cette étape dans le développement, car pour le moment nous ne savons pas encore exactement comment nos pages vont être structurées.***
 
 ## 6. La dataviz
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
 - **Chapitre** : [numéro]
-- **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
+- **Genre de données souhaitées** : Les informations de chaque planètes du système solaire.
 - **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases]
 - **Pistes d'API, si vous en avez trouvé** : [facultatif]
 
@@ -98,11 +98,12 @@ Médias animables choisis :
 
 | Semaine | [Prénom] | [Prénom] |
 |---|---|---|
-| 23 oct. | | |
-| 28 oct. | | |
-| 4 nov. | | |
-| 11 nov. | | |
+| 23 oct. | Zackary | Jérémy |
+| 28 oct. | Zackary | Jérémy |
+| 4 nov. | Zackary | Jérémy |
+| 11 nov. | Zackary | Jérémy |
 
 ## 10. Les risques et le plan B
 
-[2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
+1. Le premier risque serait de ne pas avoir le temps de faire le zoom-in dans le chapitre 3 sur les planètes et d'afficher leurs informations. Il n'y aurait pas de plan B vu que l'animation n'est pas 100% essentielle à l'ensemble du projet. 
+2. Le deuxième risque serait l'animation du personnage qui marche. Si nous n'y arrivons pas, nous allons simplement laisser l'astronaute sur place en le faisant regarder la Terre avec un effet de parallaxe pour bouger l'étoile et la Terre plus loin, comme si la lune tournait autour de la Terre.
