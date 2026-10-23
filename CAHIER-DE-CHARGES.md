@@ -4,11 +4,7 @@
 <br>
 **Thème** : Espace - explicatif
 <br>
-<<<<<<< HEAD
 **Storyboard Figma** : https://www.figma.com/design/lAbxz2zQBn7ChnDACQBMGW/Storyboard?node-id=0-1&t=8XI7RdFIYEDLvxNS-1
-=======
-**Storyboard Figma** : 
->>>>>>> 42a1c049455729b4dff16e0a6619a27525bf3ea0
 
 
 ## 1. Le concept
