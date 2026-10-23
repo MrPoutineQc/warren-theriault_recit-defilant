@@ -1,4 +1,4 @@
-# Cahier de charges : Vers l’infini et plus loin encore
+# Cahier de charges : Voyage
 
 **Équipe** : Jérémy Thériault, Zackary Warren
 <br>
