@@ -69,10 +69,10 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : [numéro]
-- **Genre de données souhaitées** : Les informations de chaque planètes du système solaire.
-- **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases]
-- **Pistes d'API, si vous en avez trouvé** : [facultatif]
+- **Chapitre** : Chapitre 2
+- **Genre de données souhaitées** : Affichage de données relatif à la lune.
+- **Ce qu'elles racontent dans le récit** : Les différentes données pourrait afficher la gravité lunaire, la distance moyenne Terre-Lune et le temps nécessaire à la lumière pour parcourir cette distance.
+- **Pistes d'API, si vous en avez trouvé** : La NASA pourrait être une bonne option. 
 
 ## 7. L'inventaire des médias
 
