@@ -9,4 +9,18 @@
 - Adaptation : J'aime beaucoup l'effet de transition entre les éléments que j'aimerais utiliser comme un effet flashback ou saut temporel. 
 
 
-[**Figjam**](https://www.figma.com/board/FHpy3b8xiuXT0MfYUFIo9o/Brainstorm-r%C3%A9cit-d%C3%A9filant?t=HUPBzmfMWtD3rKZI-1)
+[**Brainstorm**](https://www.figma.com/board/FHpy3b8xiuXT0MfYUFIo9o/Brainstorm-r%C3%A9cit-d%C3%A9filant?t=HUPBzmfMWtD3rKZI-1)
+
+---
+
+
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+  - J'ai complété le cahier des charges.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+  - Aucune difficulté.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+  - Je n'est rien appris.
+4. Quelle est ma prochaine étape concrète?
+  - La prochaine étape est de commencer le développement du projet. 
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+  - Je n'est pas utilisé l'IA pour l'instant. 
