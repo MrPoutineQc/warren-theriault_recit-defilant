@@ -78,7 +78,11 @@ L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
 | Média | Chapitre | Source (produit, banque, IA) | Format | Responsable |
 |---|---|---|---|---|
-| | | | | |
+| terre, porte | 1 | IA | WEBP à changer le format |  Jeremy |
+| lune, personnage | 2 | IA | WEBP à changer le format |  Jeremy |
+| systeme | 3 | IA | WEBP à changer le format |  Jeremy |
+| galaxie | 4 | IA | WEBP à changer le format |  Zackary |
+| trou noir | 5 | IA | WEBP à changer le format |  Zackary |
 
 Médias animables choisis :
 

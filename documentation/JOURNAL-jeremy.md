@@ -16,4 +16,4 @@
 
 4. Quelle est ma prochaine étape concrète? (Pour le dernier bloc, avant la remise finale : « Si j'avais une semaine de plus, qu'est-ce que je changerais? ») Commencé le code
 
-5. Est-ce que j'ai utilisé l'IA? Si oui, pour quoi et qu'est-ce que ça m'a appris? Non
+5. Est-ce que j'ai utilisé l'IA? Si oui, pour quoi et qu'est-ce que ça m'a appris? Génération d'image
