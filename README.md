@@ -9,6 +9,6 @@
 - **Jérémy Thériault**
 
 ### Storyboard
-[**Consulter le storyboard sur Figma **](https://www.figma.com/design/lAbxz2zQBn7ChnDACQBMGW)
+[**Consulter le storyboard sur Figma**](https://www.figma.com/design/lAbxz2zQBn7ChnDACQBMGW)
 
 ---
