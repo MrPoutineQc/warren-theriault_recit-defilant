@@ -4,8 +4,9 @@
 <br>
 **Thème** : Espace - explicatif
 <br>
-**Storyboard Figma** : https://www.figma.com/design/lAbxz2zQBn7ChnDACQBMGW/Storyboard?node-id=0-1&t=8XI7RdFIYEDLvxNS-1
-
+**Storyboard Figma** : https://www.figma.com/design/lAbxz2zQBn7ChnDACQBMGW
+<br>
+**Brainstorm Figma** : https://www.figma.com/board/FHpy3b8xiuXT0MfYUFIo9o
 
 
 ## 1. Le concept
@@ -18,7 +19,7 @@ Ce récit plonge le visiteur dans les profondeurs de l'univers, depuis la naissa
 
 Le voyage commence sur Terre, puis monte vers la Lune avant de s'éloigner pour traverser tout le système solaire et la Voie lactée. Le moment le plus intense arrive quand on s'approche d'un gigantesque trou noir qui aspire tout sur son passage. Enfin, le récit se termine par un grand recul pour observer l'immensité totale de l'Univers.
 
-**Lien Figma** : https://www.figma.com/design/MPueMIe05vCUgoZEfyo5mG
+**Lien Figma** : https://www.figma.com/design/lAbxz2zQBn7ChnDACQBMGW
 
 ## 3. Les chapitres
 
