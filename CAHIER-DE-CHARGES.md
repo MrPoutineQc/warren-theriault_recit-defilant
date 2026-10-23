@@ -9,13 +9,15 @@
 
 ## 1. Le concept
 
-[En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
+Ce récit plonge le visiteur dans les profondeurs de l'univers, depuis la naissance des étoiles jusqu'aux zones d'ombre insondables du cosmos. À travers ce voyage visuel, le spectateur fait l'expérience du vertige cosmique et prend conscience de l'infinie petitesse de l'être humain face au gigantisme de l'espace. L'objectif est de susciter à la fois une fascination totale et une humilité profonde face aux lois qui régissent l'inconnu. Ce projet s'adresse aux passionnés d'astronomie, aux esprits curieux et à tous ceux qui cherchent à s'évader au-delà des limites terrestres.
 
-**En une phrase** : [votre récit résumé en une seule phrase]
+**En une phrase** : Une traversée visuelle et sensorielle de l'immensité spatiale invitant à contempler la beauté brute et le vertige absolu du cosmos.
 
 ## 2. Le storyboard
 
-[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
+Le voyage commence sur Terre, puis monte vers la Lune avant de s'éloigner pour traverser tout le système solaire et la Voie lactée. Le moment le plus intense arrive quand on s'approche d'un gigantesque trou noir qui aspire tout sur son passage. Enfin, le récit se termine par un grand recul pour observer l'immensité totale de l'Univers.
+
+**Lien Figma** : https://www.figma.com/design/MPueMIe05vCUgoZEfyo5mG
 
 ## 3. Les chapitres
 
@@ -23,14 +25,12 @@
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | [Ex. La forêt s'éveille] | [Ex. On découvre le lieu, au lever du jour] | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [Prénom] |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
+| 1 | Le grand départ : à la découverte de l’Univers | On découvre l'histoire de la terre. | Fermeture des portes du SAS | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [Prénom] |
+| 2 | Sur la Lune : les secrets de la gravité | Les fonctions de la lune pour la terre. | | | | |
+| 3 | Le royaume du Soleil : notre système solaire | À quoi sert notre système solaire. | | | | |
+| 4 | La cité des étoiles : naissance des galaxies | C'est quoi une galaxie. | | | | |
+| 5 | Le mystère des trous noirs | La création d'un trou noir et sa physique. | Les graphiques de statisques| | | |
+| 6 |  Aux frontières de l’infini : les origines de l’Univers | L'immensité de l'univers | | | | |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
