@@ -1,4 +1,4 @@
-# Cahier de charges : [Titre du récit]
+# Cahier de charges : Vers l’infini et plus loin encore
 
 **Équipe** : Jérémy Thériault, Zackary Warren
 <br>
