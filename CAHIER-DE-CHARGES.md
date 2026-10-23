@@ -45,7 +45,7 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 | Média animable 2 : SVG | Zackary | Préparation et intégration |
 | Composant Vue : barre de progression et navigateur de chapitres si le temps le permet | Zackary | |
 | *Fetch* externe et dataviz | Jérémy | |
-| Chargement des chapitres (JSON) | Zackary | |
+| Chargement des chapitres (JSON) | Jérémy | |
 | Structure commune (HTML, CSS de base, mise en page) | Ensemble | |
 
 ## 5. Le modèle de données
@@ -98,10 +98,10 @@ Médias animables choisis :
 
 | Semaine | [Prénom] | [Prénom] |
 |---|---|---|
-| 23 oct. | | |
-| 28 oct. | | |
-| 4 nov. | | |
-| 11 nov. | | |
+| 23 oct. | Zackary | Jérémy |
+| 28 oct. | Zackary | Jérémy |
+| 4 nov. | Zackary | Jérémy |
+| 11 nov. | Zackary | Jérémy |
 
 ## 10. Les risques et le plan B
 
