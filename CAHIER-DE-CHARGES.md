@@ -25,12 +25,12 @@ Le voyage commence sur Terre, puis monte vers la Lune avant de s'éloigner pour 
 
 | # | Titre | Ce que le chapitre raconte | Animation signature | Technique | Médias | Responsable |
 |---|---|---|---|---|---|---|
-| 1 | Le grand départ : à la découverte de l’Univers | On découvre l'histoire de la terre. | Fermeture des portes du SAS | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [Prénom] |
+| 1 | Le grand départ : à la découverte de l’Univers | On découvre l'histoire de la terre. | Fermeture des portes du SAS | GSAP + ScrollTrigger | [Ex. Image en calques, 3 plans] | [Prénom] |
 | 2 | Sur la Lune : les secrets de la gravité | Les fonctions de la lune pour la terre. | | | | |
 | 3 | Le royaume du Soleil : notre système solaire | À quoi sert notre système solaire. | | | | |
 | 4 | La cité des étoiles : naissance des galaxies | C'est quoi une galaxie. | | | | |
-| 5 | Le mystère des trous noirs | La création d'un trou noir et sa physique. | Les graphiques de statisques| | | |
-| 6 |  Aux frontières de l’infini : les origines de l’Univers | L'immensité de l'univers | | | | |
+| 5 | Le mystère des trous noirs | La création d'un trou noir et sa physique. | Des graphiques de statistiques avec des formules mathématiques | GSAP + ScrollTrigger | | |
+| 6 |  Aux frontières de l’infini : les origines de l’Univers | L'immensité de l'univers | Effet de particule interactif sur l'arrière plan | GSAP + ScrollTrigger | | |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
