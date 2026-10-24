@@ -16,7 +16,7 @@ Ce récit plonge le visiteur dans les profondeurs de l'univers, depuis la naissa
 
 ## 2. Le storyboard
 
-Le voyage commence sur Terre, puis monte vers la Lune avant de s'éloigner pour traverser tout le système solaire et la Voie lactée. Le moment le plus intense arrive quand on s'approche d'un gigantesque trou noir qui aspire tout sur son passage. Enfin, le récit se termine par un grand recul pour observer l'immensité totale de l'Univers.
+Le voyage commence à bord de la Station spatiale internationale. Les portes de la station se ferment pour nous mener dans un long voyage à travers l’Univers. Mais avant cela, nous devons nous rendre sur la Lune. À la suite d’une explication approfondie de la gravité et de son utilité, le système solaire apparaît au sein d’une galaxie. Cependant, cette galaxie paraît bien petite face à l’immensité de l’Univers.
 
 **Lien Figma** : https://www.figma.com/design/lAbxz2zQBn7ChnDACQBMGW
 
@@ -86,8 +86,10 @@ L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
 Médias animables choisis :
 
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
+- Jérémy : porte, pour le chapitre 1
+- Jérémy : personnage, pour le chapitre 2
+- Jérémy : planète, pour le chapitre 3
+- Zackary : galaxie, pour le chapitre 4
 
 ## 8. Les choix technologiques
 
