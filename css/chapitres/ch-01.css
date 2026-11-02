@@ -4,19 +4,47 @@
     height: 100%;
 }
 
-.ch-01
+.ch-01 {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.ch-01 h2 {
+    position: absolute;
+    color: white;
+    margin-top: 100px;
+    font-size: 4rem;
+}
 
 .earth-img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+}
+
+.doors {
+    width: 100%;
+    height: 100%;
     position: absolute;
+    display: flex;
 }
 
 .leftDoor {
-    position: absolute;
+    position: relative;
+    width: 50%;
+    height: 100%;
+    background-color: black;
+    left: -100%;
 }
 
+
 .rightDoor {
-    position: absolute;
+    position: relative;
+    width: 50%;
+    height: 100%;
+    background-color: black;
+    right: -100%;
 }
 
