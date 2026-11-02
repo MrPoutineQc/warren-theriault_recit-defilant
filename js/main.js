@@ -1,3 +1,4 @@
+// Importation de la librarie GSAP
 import { gsap } from "gsap";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { Flip } from "gsap/Flip";
@@ -10,6 +11,7 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { SplitText } from "gsap/SplitText";
 import { TextPlugin } from "gsap/TextPlugin";
 
+// Exportation de la librarie GSAP pour qu'elle puisse être utilisé dans les autres fichiers JavaScript
 export {
   gsap,
   DrawSVGPlugin,
@@ -23,5 +25,5 @@ export {
   SplitText,
   TextPlugin
 };
-
 export default gsap;
+
