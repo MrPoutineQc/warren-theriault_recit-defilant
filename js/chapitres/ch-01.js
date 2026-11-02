@@ -1,5 +1,7 @@
-import { gsap, ScrollTrigger } from "../gsap.js";
+import { gsap } from "https://esm.sh/gsap@3.12.5";
+import { ScrollTrigger } from "https://esm.sh/gsap@3.12.5/ScrollTrigger";
 
+// Tu peux ajouter les autres plugins au besoin
 gsap.registerPlugin(ScrollTrigger);
 
 // Création de la timeline liée au scroll
