@@ -27,3 +27,9 @@ export {
 };
 export default gsap;
 
+import "../js/chapitres/ch-01.js";
+import "../js/chapitres/ch-02.js";
+import "../js/chapitres/ch-03.js";
+import "../js/chapitres/ch-04.js";
+import "../js/chapitres/ch-05.js";
+import "../js/chapitres/ch-06.js";
