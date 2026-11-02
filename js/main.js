@@ -1,17 +1,21 @@
-// Importation de la librarie GSAP
-import { gsap } from "gsap";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { Flip } from "gsap/Flip";
-import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { Observer } from "gsap/Observer";
-import { Physics2DPlugin } from "gsap/Physics2DPlugin";
-import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import { SplitText } from "gsap/SplitText";
-import { TextPlugin } from "gsap/TextPlugin";
+// GSAP Core
+import { gsap } from "https://esm.sh/gsap@3.12.5";
 
-// Enregistrement des plugins
+// Plugins gratuits
+import { Flip } from "https://esm.sh/gsap@3.12.5/Flip";
+import { MotionPathPlugin } from "https://esm.sh/gsap@3.12.5/MotionPathPlugin";
+import { Observer } from "https://esm.sh/gsap@3.12.5/Observer";
+import { ScrollTrigger } from "https://esm.sh/gsap@3.12.5/ScrollTrigger";
+import { ScrollToPlugin } from "https://esm.sh/gsap@3.12.5/ScrollToPlugin";
+import { TextPlugin } from "https://esm.sh/gsap@3.12.5/TextPlugin";
+
+// Plugins Club GSAP (Versions Trial pour localhost / CodePen)
+import { DrawSVGPlugin } from "https://assets.codepen.io/16327/DrawSVGPlugin3.min.js";
+import { Physics2DPlugin } from "https://assets.codepen.io/16327/Physics2DPlugin3.min.js";
+import { ScrambleTextPlugin } from "https://assets.codepen.io/16327/ScrambleTextPlugin3.min.js";
+import { SplitText } from "https://assets.codepen.io/16327/SplitText3.min.js";
+
+// Enregistrement de tous les plugins
 gsap.registerPlugin(
   DrawSVGPlugin,
   Flip,
@@ -37,7 +41,7 @@ export {
   ScrollTrigger,
   ScrollToPlugin,
   SplitText,
-  TextPlugin
+  TextPlugin,
 };
 export default gsap;
 
