@@ -1,42 +1,56 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Voyage</title>
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <main id="recit">
-      <section class="earth">
-        <div>
-          <h1></h1>
-          <p><span></span></p>
-        </div>
-        <div class="ch-01">
-          <h2>Le grand départ : à la découverte de l’Univers</h2>
 
-          <img src="/assets/images/terre.jpg" alt="" class="earth-img"/>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyage</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
 
-          <div class="doors">
-            <img src="" alt="" class="leftDoor" />
-            <img src="" alt="" class="rightDoor" />
-          </div>
-        </div>
-      </section>
-      <section class="moon"></section>
-      <section class="system"></section>
-      <section class="galaxy">
-        <div class="ch-04">
-          <h1 class="04title">Phase 4 </h1>
-          <p></p>
-        </div>
-      </section>
-      <section class="blackHole"></section>
-      <section class="Universe"></section>
-    </main>
+<body>
+  <div id="particles-js"></div>
+  <main id="recit">
+    <section class="earth">
+      <div>
+        <h1></h1>
+        <p><span></span></p>
+      </div>
+      <div class="ch-01">
+        <h2>Le grand départ : à la découverte de l’Univers</h2>
 
-    <script type="module" src="./js/main.js" defer></script>
-    <script type="module" src="./js/chapitres/ch-01.js" defer></script>
-  </body>
+        <img src="/assets/images/terre.jpg" alt="" class="earth-img" />
+
+        <div class="doors">
+          <img src="" alt="" class="leftDoor" />
+          <img src="" alt="" class="rightDoor" />
+        </div>
+      </div>
+    </section>
+    <section class="moon"></section>
+    <section class="system"></section>
+    <section class="galaxy">
+      <div class="ch-04">
+        <h2 class="galaxy-title">La cité des étoiles : naissance des galaxies</h2>
+        <p class="galaxy-subtitle">Voie lactée</p>
+
+        <p class="galaxy-info">La Voie lactée est née il y a environ 13,6 milliards d'années, peu après le Big Bang.
+          D'immenses nuages de gaz et de poussière se sont progressivement rassemblés sous l'effet de la gravité,
+          formant les premières étoiles.
+          Au fil du temps, ces étoiles ont donné naissance à une immense galaxie spirale. Bien plus tard, notre Soleil
+          et notre système solaire y ont vu le jour.</p>
+
+        <div class="galaxy-wrap">
+          <img class="galaxy-img" src="/assets/images/galaxie.png" alt="">
+        </div>
+      </div>
+    </section>
+    <section class="blackHole"></section>
+    <section class="Universe"></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+  <script type="module" src="js/main.js" defer></script>
+</body>
+
 </html>
