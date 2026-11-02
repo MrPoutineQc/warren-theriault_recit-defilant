@@ -11,6 +11,20 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { SplitText } from "gsap/SplitText";
 import { TextPlugin } from "gsap/TextPlugin";
 
+// Enregistrement des plugins
+gsap.registerPlugin(
+  DrawSVGPlugin,
+  Flip,
+  MotionPathPlugin,
+  Observer,
+  Physics2DPlugin,
+  ScrambleTextPlugin,
+  ScrollTrigger,
+  ScrollToPlugin,
+  SplitText,
+  TextPlugin
+);
+
 // Exportation de la librarie GSAP pour qu'elle puisse être utilisé dans les autres fichiers JavaScript
 export {
   gsap,
