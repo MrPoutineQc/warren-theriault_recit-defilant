@@ -29,13 +29,19 @@ doorTimeline
     { xPercent: 100 }, 
     { xPercent: 0, ease: "none" }, 
     0 // "<" ou 0 : les deux s'exécutent exactement en même temps
-  );
-
-const doorAnimation = gsap.timeline ({
-  scrollTrigger: {
-    trigger: ".door",
-    start: "top top",
-    end: "+=2000",
-    pin: "true"
-  }
-})
+  )
+  .to(".earth-img", {
+    opacity: 0,
+    duration: 0.3
+  })
+  .to({}, {
+    duration: 1
+  })
+  .to(".doors", {
+    scale: 0.1,
+    duration: 1
+  })
+  .to(".earth-img2", {
+    xPercent: -500,
+    duration: 3
+  });

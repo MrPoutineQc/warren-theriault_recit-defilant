@@ -31,6 +31,17 @@
     z-index: 1;
 }
 
+.earth-img2 {
+    position: absolute;
+    inset: 0;
+    width:25%;
+    height: 50%;
+    scale: 0.5;
+    align-self: center;
+    justify-self: center;
+    z-index: 0;
+}
+
 /* Les portes */
 .doors {
   position: absolute;
