@@ -34,8 +34,7 @@
 .earth-img2 {
     position: absolute;
     inset: 0;
-    width:25%;
-    height: 50%;
+    width:40%;
     scale: 0.5;
     align-self: center;
     justify-self: center;

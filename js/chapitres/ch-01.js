@@ -35,13 +35,13 @@ doorTimeline
     duration: 0.3
   })
   .to({}, {
-    duration: 1
+    duration: 2
   })
   .to(".doors", {
     scale: 0.1,
-    duration: 1
+    duration: 2
   })
   .to(".earth-img2", {
     xPercent: -500,
-    duration: 3
+    duration: 3,
   });
