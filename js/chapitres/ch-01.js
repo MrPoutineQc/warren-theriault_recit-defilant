@@ -9,12 +9,12 @@ const doorTimeline = gsap.timeline({
   scrollTrigger: {
     trigger: ".ch-01",
     start: "top top",
-    end: "+=1000",      // Distance de scroll en pixels (vitesse de fermeture)
-    scrub: true,         // Un petit scrub de 0.5s adoucit l'inertie du scroll
-    pin: true,          // Bloque la section pendant l'animation
-    anticipatePin: 1,   // Évite un petit saut désagréable au moment du pin
-    invalidateOnRefresh: true, // Recalcule en cas de resize de la fenêtre
-    markers: false      // Mettre à true pour régler le timing
+    end: "+=1000",
+    scrub: true,
+    pin: true,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+    markers: false
   }
 });
 
