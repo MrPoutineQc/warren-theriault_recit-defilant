@@ -66,3 +66,14 @@
   width: 50%;
   height: 100%;
 }
+
+.moon-img {
+    position: absolute;
+    inset: 0;
+    width:20%;
+    scale: 0.5;
+    align-self: center;
+    justify-self: flex-end;
+    z-index: 0;
+    right: -400px;
+}

@@ -37,3 +37,9 @@ import "../js/chapitres/ch-03.js";
 import "../js/chapitres/ch-04.js";
 import "../js/chapitres/ch-05.js";
 import "../js/chapitres/ch-06.js";
+
+const section1 = document.querySelector(".earth");
+ 
+if (section1) {
+  ch01.animate(section1);
+}
