@@ -1,23 +1,74 @@
 /* Chapitre 4 : responsable, Zackary */
+
 .galaxy {
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    overflow: hidden;
 
     .galaxy-title {
         color: white;
+        font-size: xxx-large;
         text-align: center;
+        opacity: 0;
     }
 
     .galaxy-subtitle {
         text-align: center;
+        font-size: x-large;
         color: white;
+        opacity: 0;
     }
 
     .galaxy-info {
-        display: none;
+        display: flex;
+        opacity: 0;
+        max-width: 25%;
+
+    }
+
+    .galaxy-info-text {
+        color: white;
+        text-align: left;
+        font-size: large;
+        display: flex;
+        flex-direction: column;
+
+        .one::before {
+            content: "1. Les débuts de la Voie lactée";
+            display: flex;
+            flex-direction: column;
+            font-size: x-large;
+            color: orange;
+        }
+
+        .two::before {
+            content: "2. La formation des premières étoiles";
+            display: flex;
+            flex-direction: column;
+            font-size: x-large;
+            color: orange;
+        }
+
+        .three::before {
+            content: "3. La naissance de la galaxie";
+            display: flex;
+            flex-direction: column;
+            font-size: x-large;
+            color: orange;
+        }
+
+        .four::before {
+            content: "4. La formation de notre système solaire";
+            display: flex;
+            flex-direction: column;
+            font-size: x-large;
+            color: orange;
+        }
+
+
     }
 
     .galaxy-wrap {
@@ -27,24 +78,27 @@
         max-width: 100vw;
         height: 75vh;
 
+        .galaxy-perspective {
+            transform: rotateX(65deg) rotateZ(-15deg);
+        }
+
         .galaxy-img {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 50vw;
-            animation: GalaxyLight 6s linear infinite forwards;
+            display: block;
+            width: 35vw;
+            opacity: 0;
+            transform: scale(5);
+            animation: GalaxyLight 10s ease-in-out infinite;
+            will-change: transform, opacity;
         }
     }
 }
 
 @keyframes GalaxyLight {
-
     from {
-        filter: drop-shadow(0px 0px 20px rgba(87, 95, 133, 0.0));
+        filter: drop-shadow(0px 0px 20px rgba(87, 95, 133, 0.5));
     }
 
     to {
         filter: drop-shadow(0px 0px 20px rgba(87, 95, 133, 1));
     }
-
 }
