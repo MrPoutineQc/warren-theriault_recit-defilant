@@ -50,8 +50,21 @@ window.addEventListener("DOMContentLoaded", () => {
     ch02.animate?.(section2);
   }
 
+  const section3 = document.querySelector(".system");
+  if (section3) {
+    ch03.animate?.(section3);
+  }
+
   const section4 = document.querySelector(".galaxy");
   if (section4) {
     ch04.animate?.(section4);
+  }
+  const section5 = document.querySelector(".blackHole");
+  if (section5) {
+    ch05.animate?.(section5);
+  }
+  const section6 = document.querySelector(".Universe");
+  if (section6) {
+    ch06.animate?.(section6);
   }
 });
