@@ -1,6 +1,5 @@
 // Importation de GSAP & Scrolltrigger
-import { gsap } from "https://esm.sh/gsap@3.12.5";
-import { ScrollTrigger } from "https://esm.sh/gsap@3.12.5/ScrollTrigger";
+import { gsap, ScrollTrigger } from "../main.js";
 
 // Permet de déclarer ScrollTrigger dans le fichier 
 gsap.registerPlugin(ScrollTrigger);

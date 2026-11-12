@@ -1,5 +1,4 @@
-import { gsap } from "https://esm.sh/gsap@3.12.5";
-import { ScrollTrigger } from "https://esm.sh/gsap@3.12.5/ScrollTrigger";
+import { gsap, ScrollTrigger } from "../main.js";
 
 
 export function createMedia(chapter) {
@@ -19,11 +18,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const doorTimeline = gsap.timeline({
   scrollTrigger: {
-    trigger: ".ch-01",
+    trigger: ".earth",       // Cible la section parente
+    pin: true,               // Épingle toute la section .earth
     start: "top top",
     end: "+=1000%",
     scrub: true,
-    pin: true,
     pinSpacing: true,
     anticipatePin: 1,
     invalidateOnRefresh: true,
@@ -45,9 +44,8 @@ doorTimeline
   )
 
   // Disparition de la Terre
-  .to(".earth-img", {
+  .set(".earth-img, .ch-01 h2", {
     opacity: 0,
-    duration: 2
   })
 
   // Pause
@@ -75,6 +73,10 @@ doorTimeline
   .to(".moon-img", {
     xPercent: -300,
     duration: 3
-  });
+  })
+  .to(".moon-img, .doors", {
+  opacity: 0,
+  duration: 3
+})
 
 ScrollTrigger.refresh();
