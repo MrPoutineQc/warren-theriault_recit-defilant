@@ -37,9 +37,40 @@ export {
 
 export default gsap;
 
-import "../js/chapitres/ch-01.js";
-import "../js/chapitres/ch-02.js";
-import "../js/chapitres/ch-03.js";
-import "../js/chapitres/ch-04.js";
-import "../js/chapitres/ch-05.js";
-import "../js/chapitres/ch-06.js";
+import * as ch01 from "./chapitres/ch-01.js";
+import * as ch02 from "./chapitres/ch-02.js";
+import * as ch03 from "./chapitres/ch-03.js";
+import * as ch04 from "./chapitres/ch-04.js";
+import * as ch05 from "./chapitres/ch-05.js";
+import * as ch06 from "./chapitres/ch-06.js";
+
+// Initialisation au chargement du DOM
+window.addEventListener("DOMContentLoaded", () => {
+  const section1 = document.querySelector(".earth");
+  if (section1) {
+    ch01.animate(section1);
+  }
+
+  const section2 = document.querySelector(".moon");
+  if (section2) {
+    ch02.animate?.(section2);
+  }
+
+  const section3 = document.querySelector(".system");
+  if (section3) {
+    ch03.animate?.(section3);
+  }
+
+  const section4 = document.querySelector(".galaxy");
+  if (section4) {
+    ch04.animate?.(section4);
+  }
+  const section5 = document.querySelector(".blackHole");
+  if (section5) {
+    ch05.animate?.(section5);
+  }
+  const section6 = document.querySelector(".Universe");
+  if (section6) {
+    ch06.animate?.(section6);
+  }
+});
