@@ -22,11 +22,11 @@ gsap.set([
 
 const galaxyTimeline = gsap.timeline({
     scrollTrigger: {
-        trigger: ".ch-04",
+        trigger: ".galaxy",
         start: "top top",
         end: "+=2500",
         scrub: 1,
-        pin: true,
+        pin: ".galaxy",
         anticipatePin: 1,
         invalidateOnRefresh: true,
         markers: true

@@ -69,7 +69,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (section5) {
     ch05.animate?.(section5);
   }
-  const section6 = document.querySelector(".Universe");
+  const section6 = document.querySelector(".universe");
   if (section6) {
     ch06.animate?.(section6);
   }
