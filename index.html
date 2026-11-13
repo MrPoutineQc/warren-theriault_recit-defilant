@@ -12,7 +12,7 @@
   <div id="particles-js"></div>
   <main id="recit">
     <section class="earth">
-      
+
       <div class="ch-01">
         <h2>Le grand départ : à la découverte de l’Univers</h2>
 
@@ -25,19 +25,26 @@
         </div>
       </div>
     </section>
+
     <section class="moon"></section>
     <section class="system"></section>
+
+    <!-- HTML GALAXIE -->
     <section class="galaxy">
       <div class="ch-04">
+
+        <!-- Informations -->
         <h2 class="galaxy-title">La cité des étoiles : naissance des galaxies</h2>
         <p class="galaxy-subtitle">Voie lactée</p>
 
+        <!-- Informations -->
         <div class="galaxy-info">
-            <p class="galaxy-info-text">La Voie lactée est née il y a environ 13,6 milliards d'années, peu après le Big Bang.
-              D'immenses nuages de gaz et de poussière se sont progressivement rassemblés sous l'effet de la gravité,
-              formant les premières étoiles.
-              Au fil du temps, ces étoiles ont donné naissance à une immense galaxie spirale. Bien plus tard, notre Soleil
-              et notre système solaire y ont vu le jour.</p>
+          <p class="galaxy-info-text">La Voie lactée est née il y a environ 13,6 milliards d'années, peu après le Big
+            Bang.
+            D'immenses nuages de gaz et de poussière se sont progressivement rassemblés sous l'effet de la gravité,
+            formant les premières étoiles.
+            Au fil du temps, ces étoiles ont donné naissance à une immense galaxie spirale. Bien plus tard, notre Soleil
+            et notre système solaire y ont vu le jour.</p>
         </div>
 
         <div class="galaxy-wrap">
@@ -45,13 +52,57 @@
         </div>
       </div>
     </section>
-    <section class="blackHole"></section>
-    <section class="Universe"></section>
+
+    <!-- HTML TROU NOIR -->
+    <section class="blackHole">
+      <div class="ch-05">
+
+        <!-- Informations -->
+        <div class="blackhole-info">
+          <h2 class="blackhole-title"> Le mystère des trous noirs</h2>
+
+          <p class="blackhole-subtitle">Sagittarius A*</p>
+        </div>
+
+        <!-- Visuel du trou noir -->
+        <div class="blackhole-wrap">
+          <img class="blackhole-img" src="/assets/images/trou-noir.png" alt="Trou noir Sagittarius A*">
+        </div>
+
+        <!-- Graphique Chart.js -->
+        <div class="blackhole-chart">
+          <h3>Rayon de Schwarzschild</h3>
+          <div class="blackhole-chart-wrap">
+            <canvas id="blackholeChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- HTML FRONTIÈRE UNIVERS -->
+    <section class="universe">
+      <div class="ch-06">
+
+        <!-- Informations -->
+        <div class="blackhole-info">
+          <h2 class="blackhole-title">Aux frontières de l’infini : les origines de l’Univers</h2>
+        </div>
+
+        <!-- Question -->
+        <div class="universe-final">
+          <p class="universe-final-text">Et si rien ne s'arrêtait ici ?</p>
+        </div>
+      </div>
+      
+    </section>
+
   </main>
 
   <script type="module" src="js/main.js" defer></script>
   <script type="module" src="js/chapitres/ch-01.js" defer></script>
+
 </body>
 
 </html>
-
