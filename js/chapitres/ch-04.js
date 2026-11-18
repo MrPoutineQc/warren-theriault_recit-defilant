@@ -11,6 +11,7 @@ gsap.set(".galaxy-img", {
     opacity: 0
 });
 
+
 gsap.set([
     ".galaxy-title",
     ".galaxy-subtitle",
@@ -20,6 +21,7 @@ gsap.set([
     y: 40
 });
 
+// Timeline d'animation
 const galaxyTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: ".galaxy",
@@ -33,6 +35,7 @@ const galaxyTimeline = gsap.timeline({
     }
 });
 
+// APPARITION INITIALE (Image & texte)
 galaxyTimeline.to(".galaxy-img", {
     scale: 1,
     opacity: 1,
