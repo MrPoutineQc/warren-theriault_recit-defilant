@@ -93,7 +93,7 @@ doorTimeline
     xPercent: -300,
     duration: 3,
   })
-  .to(".moon-img, .doors", {
+  .to(".moon-img, .doors, .iss-img", {
     opacity: 0,
     duration: 3,
   });

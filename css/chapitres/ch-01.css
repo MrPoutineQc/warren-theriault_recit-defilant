@@ -220,3 +220,8 @@
   z-index: 0;
   right: -400px;
 }
+.earth h3, p {
+  position: absolute;
+  color: white;
+  z-index: 0;
+}
