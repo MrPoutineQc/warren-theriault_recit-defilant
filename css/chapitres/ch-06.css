@@ -1,10 +1,53 @@
 /* Chapitre 6 : responsable, Zackary */
 
 .universe {
+    position: relative;
     height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
     overflow: hidden;
+
+    .ch-06 {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+    }
+
+    .universe-title {
+        position: absolute;
+        top: 6vh;
+        left: 0;
+        z-index: 2;
+        width: 100%;
+        margin: 0;
+        color: white;
+        font-size: xxx-large;
+        text-align: center;
+        opacity: 0;
+    }
+
+    .universe-subtitle {
+        position: absolute;
+        top: 17vh;
+        left: 0;
+        z-index: 2;
+        width: 100%;
+        text-align: center;
+        font-size: x-large;
+        color: white;
+        opacity: 0;
+    }
+
+    .universe-final {
+        height: 100vh;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .universe-final-text {
+            color: white;
+            font-size: xxx-large;
+            text-align: center;
+            opacity: 0;
+        }
+    }
 }

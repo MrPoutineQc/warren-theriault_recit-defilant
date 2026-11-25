@@ -74,3 +74,92 @@ window.addEventListener("DOMContentLoaded", () => {
     ch06.animate?.(section6);
   }
 });
+
+
+// Load Particle 
+particlesJS.load('particles-js', 'data/particles.json', function () {
+  console.log('callback - particles.js config loaded');
+});
+
+// ----- COMPOSANT VUE.JS ----- //
+const chaptersNodeList = document.querySelectorAll(".chapitre");
+
+const chaptersArr = Array.from(chaptersNodeList).map((section) => ({
+  id: section.id,
+  titre: section.querySelector("h2").textContent,
+}));
+
+console.log(chaptersArr);
+
+window.nav = createNavigation(chaptersArr);
+window.bar = createProgressBar();
+
+// Fonction de création de la navigation
+function createNavigation(chaptersArr) {
+  return Vue.createApp({
+    data() {
+      return {
+        chapters: chaptersArr,
+        activeChapterIndex: 0
+      };
+    },
+
+    methods: {
+      // Cette méthode est appelée quand on clique sur un chapitre, et fait défiler la page jusqu'à ce chapitre
+      goTo(id) {
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        document.getElementById(id).scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+        });
+      },
+
+      // Cette méthode est appelée à chaque scroll, et met à jour activeChapterIndex
+      updateActive() {
+        const middle = window.innerHeight / 2;
+        this.chapters.forEach((chapter, index) => {
+          const section = document.getElementById(chapter.id);
+          if (section.getBoundingClientRect().top <= middle) {
+            this.activeChapterIndex = index;
+          }
+        });
+      },
+    },
+
+    mounted() {
+      // À chaque scroll, le navigateur appelle updateActive
+      window.addEventListener("scroll", this.updateActive);
+      // Et une première fois tout de suite : sinon, activeChapterIndex reste à 0
+      this.updateActive();
+    },
+  }).mount("#navigation");
+}
+
+// Fonction de création de la barre de progression
+function createProgressBar() {
+  return Vue.createApp({
+
+    data() {
+      return {
+        progress: 0
+      }
+    },
+
+    methods: {
+      // Cette méthode est appelée à chaque scroll, et met à jour progress
+      updateProgress() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        this.progress = max > 0 ? window.scrollY / max : 0;
+      },
+
+    },
+
+    mounted() {
+      // À chaque scroll, le navigateur appelle updateProgress
+      window.addEventListener("scroll", this.updateProgress);
+      // Et une première fois tout de suite : sinon, progress reste à 0
+      this.updateProgress();
+    },
+  }).mount("#barre-progression");
+}
