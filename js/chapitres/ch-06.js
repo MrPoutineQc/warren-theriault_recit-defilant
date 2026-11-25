@@ -14,7 +14,6 @@ gsap.set(".galaxy-img", {
 
 gsap.set([
     ".universe-title",
-    ".universe-final",
     ".universe-final-text"
 ], {
     opacity: 0,
@@ -36,33 +35,28 @@ const galaxyTimeline = gsap.timeline({
 });
 
 // APPARITION INITIALE (Image & texte)
-galaxyTimeline.to(".galaxy-img", {
-    scale: 1,
-    opacity: 1,
-    duration: 3,
-    ease: "power2.out"
-});
 
-galaxyTimeline.to(".galaxy-title", {
+galaxyTimeline.to(".universe-title", {
     opacity: 1,
     y: 0,
     duration: 1
 });
 
-galaxyTimeline.to(".galaxy-subtitle", {
+galaxyTimeline.to(".universe-subtitle", {
     opacity: 1,
     y: 0,
     duration: 1
 });
 
-galaxyTimeline.to(".galaxy-info", {
+
+galaxyTimeline.to(".universe-final", {
     opacity: 1,
     y: 0,
-    duration: 1.5
+    duration: 1
 });
 
-galaxyTimeline.to(".galaxy-img", {
-    rotation: 360,
-    duration: 8,
-    ease: "none"
+galaxyTimeline.to(".universe-final-text", {
+    opacity: 1,
+    y: 0,
+    duration: 1
 });
