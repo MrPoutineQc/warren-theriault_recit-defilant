@@ -3,7 +3,8 @@ import { gsap } from "https://esm.sh/gsap@3.12.5";
 
 // Chart.js 
 
-import { Chart } from 'https://cdn.jsdelivr.net/npm/chart.js@4.6.1/+esm'
+import { Chart, registerables } from 'https://cdn.jsdelivr.net/npm/chart.js@4.6.1/+esm'
+Chart.register(...registerables);
 
 // Plugins gratuits
 import { Flip } from "https://esm.sh/gsap@3.12.5/Flip";
@@ -44,7 +45,7 @@ import * as ch04 from "./chapitres/ch-04.js";
 import * as ch05 from "./chapitres/ch-05.js";
 import * as ch06 from "./chapitres/ch-06.js";
 
-// Initialisation au chargement du DOM
+// ----- Initialisation au chargement du DOM ----- //
 window.addEventListener("DOMContentLoaded", () => {
   const section1 = document.querySelector(".earth");
   if (section1) {
@@ -65,7 +66,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (section4) {
     ch04.animate?.(section4);
   }
-  const section5 = document.querySelector(".blackHole");
+  const section5 = document.querySelector(".blackhole");
   if (section5) {
     ch05.animate?.(section5);
   }
@@ -76,7 +77,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Load Particle 
+// ----- Permet de lire le fichier JSON de la configuration des Particules ----- //
 particlesJS.load('particles-js', 'data/particles.json', function () {
   console.log('callback - particles.js config loaded');
 });

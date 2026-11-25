@@ -4,13 +4,6 @@ import { gsap, ScrollTrigger } from "../main.js";
 // Permet de déclarer ScrollTrigger dans le fichier 
 gsap.registerPlugin(ScrollTrigger);
 
-// État initial
-gsap.set(".galaxy-img", {
-    scale: 5,
-    rotation: 0,
-    opacity: 0
-});
-
 
 gsap.set([
     ".universe-title",
@@ -21,7 +14,7 @@ gsap.set([
 });
 
 // Timeline d'animation
-const galaxyTimeline = gsap.timeline({
+const universeTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: ".universe",
         start: "top top",
@@ -36,27 +29,27 @@ const galaxyTimeline = gsap.timeline({
 
 // APPARITION INITIALE (Image & texte)
 
-galaxyTimeline.to(".universe-title", {
+universeTimeline.to(".universe-title", {
     opacity: 1,
     y: 0,
     duration: 1
 });
 
-galaxyTimeline.to(".universe-subtitle", {
+universeTimeline.to(".universe-final", {
     opacity: 1,
     y: 0,
     duration: 1
 });
 
-
-galaxyTimeline.to(".universe-final", {
+universeTimeline.to(".universe-final-text", {
     opacity: 1,
     y: 0,
     duration: 1
 });
 
-galaxyTimeline.to(".universe-final-text", {
-    opacity: 1,
+universeTimeline.to(".universe-title", {
+    opacity: 0,
     y: 0,
     duration: 1
 });
+

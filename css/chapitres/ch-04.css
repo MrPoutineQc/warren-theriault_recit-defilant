@@ -46,49 +46,51 @@
         max-width: min(26vw, 28rem);
         translate: 0 -50%;
 
+        .galaxy-info-text {
+            color: white;
+            text-align: left;
+            font-size: large;
+            display: flex;
+            flex-direction: column;
+
+            .one::before {
+                content: "1. Les débuts de la Voie lactée";
+                display: flex;
+                flex-direction: column;
+                font-size: x-large;
+                color: orange;
+            }
+
+            .two::before {
+                content: "2. La formation des premières étoiles";
+                display: flex;
+                flex-direction: column;
+                font-size: x-large;
+                color: orange;
+            }
+
+            .three::before {
+                content: "3. La naissance de la galaxie";
+                display: flex;
+                flex-direction: column;
+                font-size: x-large;
+                color: orange;
+            }
+
+            .four::before {
+                content: "4. La formation de notre système solaire";
+                display: flex;
+                flex-direction: column;
+                font-size: x-large;
+                color: orange;
+            }
+
+
+        }
+
     }
 
-    .galaxy-info-text {
-        color: white;
-        text-align: left;
-        font-size: large;
-        display: flex;
-        flex-direction: column;
 
-        .one::before {
-            content: "1. Les débuts de la Voie lactée";
-            display: flex;
-            flex-direction: column;
-            font-size: x-large;
-            color: orange;
-        }
-
-        .two::before {
-            content: "2. La formation des premières étoiles";
-            display: flex;
-            flex-direction: column;
-            font-size: x-large;
-            color: orange;
-        }
-
-        .three::before {
-            content: "3. La naissance de la galaxie";
-            display: flex;
-            flex-direction: column;
-            font-size: x-large;
-            color: orange;
-        }
-
-        .four::before {
-            content: "4. La formation de notre système solaire";
-            display: flex;
-            flex-direction: column;
-            font-size: x-large;
-            color: orange;
-        }
-
-
-    }
 
     .galaxy-wrap {
         position: relative;
@@ -117,7 +119,9 @@
 }
 
 @keyframes GalaxyLight {
-    0%, 100% {
+
+    0%,
+    100% {
         filter: drop-shadow(0 0 5px rgba(165, 190, 230, 0.12));
     }
 

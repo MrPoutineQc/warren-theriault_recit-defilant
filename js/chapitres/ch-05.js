@@ -1,6 +1,7 @@
-
 import { gsap, ScrollTrigger } from "../main.js";
+import { Chart, registerables } from "https://cdn.jsdelivr.net/npm/chart.js@4.6.1/+esm";
 
+Chart.register(...registerables);
 gsap.registerPlugin(ScrollTrigger);
 
 // État initial
@@ -20,7 +21,7 @@ gsap.set([
 });
 
 // Timeline
-const galaxyTimeline = gsap.timeline({
+const blackholeTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: ".blackhole",
         start: "top top",
@@ -34,29 +35,27 @@ const galaxyTimeline = gsap.timeline({
 });
 
 // APPARITION INITIALE
-
-galaxyTimeline.to(".blackhole-img", {
+blackholeTimeline.to(".blackhole-img", {
     scale: 1,
     opacity: 1,
     duration: 4,
     ease: "power2.out"
 });
 
-galaxyTimeline.to(".blackhole-title", {
+blackholeTimeline.to(".blackhole-title", {
     opacity: 1,
     y: 0,
     duration: 2
 });
 
-galaxyTimeline.to(".blackhole-subtitle", {
+blackholeTimeline.to(".blackhole-subtitle", {
     opacity: 1,
     y: 0,
     duration: 2
 });
 
 // ENTRÉE DANS LE TROU NOIR
-
-galaxyTimeline.to([
+blackholeTimeline.to([
     ".blackhole-title",
     ".blackhole-subtitle"
 ], {
@@ -65,7 +64,7 @@ galaxyTimeline.to([
     duration: 10
 });
 
-galaxyTimeline.to(".blackhole-img", {
+blackholeTimeline.to(".blackhole-img", {
     scale: 20,
     opacity: 0,
     duration: 10,
@@ -73,28 +72,26 @@ galaxyTimeline.to(".blackhole-img", {
 });
 
 // INTÉRIEUR DU TROU NOIR
-
-galaxyTimeline.to(".blackhole-chart", {
+blackholeTimeline.to(".blackhole-chart", {
     opacity: 1,
     y: 0,
     duration: 3
 });
 
-galaxyTimeline.to({}, {
+blackholeTimeline.to({}, {
     duration: 25
 });
 
 // SORTIE DU TROU NOIR
-
-galaxyTimeline.to(".blackhole-chart", {
+blackholeTimeline.to(".blackhole-chart", {
     opacity: 0,
     y: 0,
     duration: 3
 });
 
-galaxyTimeline.fromTo(".blackhole-img", {
+blackholeTimeline.fromTo(".blackhole-img", {
     scale: 20,
-    opacity: 0,
+    opacity: 0
 }, {
     scale: 1,
     opacity: 1,
@@ -102,14 +99,58 @@ galaxyTimeline.fromTo(".blackhole-img", {
     ease: "power2.out"
 });
 
-galaxyTimeline.to(".blackhole-title", {
+blackholeTimeline.to(".blackhole-title", {
     opacity: 1,
     y: 0,
     duration: 2
 });
 
-galaxyTimeline.to(".blackhole-subtitle", {
+blackholeTimeline.to(".blackhole-subtitle", {
     opacity: 1,
     y: 0,
     duration: 2
 });
+
+// --- INITIALISATION DU GRAPHIQUE CHART.JS ---
+const ctx = document.getElementById("blackholeChart");
+
+if (ctx) {
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: ["Terre", "Soleil", "Sagittarius A*", "M87*"],
+            datasets: [
+                {
+                    label: "Rayon de Schwarzschild (échelle illustrative)",
+                    data: [0.009, 3, 12000000, 19000000000],
+                    backgroundColor: "rgba(168, 85, 247, 0.5)",
+                    borderColor: "rgba(192, 132, 252, 1)",
+                    borderWidth: 2,
+                    borderRadius: 6
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#ffffff"
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: "#cbd5e1" },
+                    grid: { color: "rgba(255, 255, 255, 0.1)" }
+                },
+                y: {
+                    type: "logarithmic",
+                    ticks: { color: "#cbd5e1" },
+                    grid: { color: "rgba(255, 255, 255, 0.1)" }
+                }
+            }
+        }
+    });
+}

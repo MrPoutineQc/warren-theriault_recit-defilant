@@ -2,6 +2,7 @@ body {
     margin: 0;
     min-height: 100vh;
     background: black;
+    font-family: var(--space-font);
 }
 
 main {
@@ -78,7 +79,7 @@ main {
     color: #ffffff;
 }
 
-.chapitres-nav a.actif {    
+.chapitres-nav a.actif {
     color: #7dd3fc;
     font-weight: 700;
     text-shadow: 0 0 12px rgba(125, 211, 252, 0.6);
