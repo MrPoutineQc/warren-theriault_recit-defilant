@@ -37,5 +37,6 @@ moonTimeline
     })
     .to(".moon-earth-img", {
         opacity: 0,
-        duration: 5,
+        yPercent: 100,
+        duration: 10,
     })
