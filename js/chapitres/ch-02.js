@@ -1,28 +1,30 @@
 import { gsap, ScrollTrigger } from "../main.js";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function createMedia(chapter) {
-  // Vos données : chapter.contenu (ex. chapter.contenu.sprite)
+  // Votre HTML ici...
   return ``;
 }
 
 export function animate(section, chapter) {
-  const moonSection = section.querySelector(".moon");
+  const moonStage = section.querySelector(".moon-stage");
   const spriteImg = section.querySelector(".sprite-img");
   const earthImg = section.querySelector(".moon-earth-img");
 
-  if (!moonSection || !spriteImg) return;
+  if (!moonStage || !spriteImg) return;
 
-  // Timeline séparée qui gère uniquement le cycle d'un pas (0% à -87.5%)
   const walkCycle = gsap.to(spriteImg, {
-    xPercent: -84.5, // Décalage de 7 frames sur 8 (7 * 12.5%)
+    xPercent: -87.5,
     ease: "steps(7)",
-    duration: 5,
-    repeat: -1, // Nombre de cycles de pas complets durant le scroll
+    duration: 1,
+    repeat: 5,
+    paused: true,
   });
 
   const moonTimeline = gsap.timeline({
     scrollTrigger: {
-      trigger: moonSection,
+      trigger: moonStage, // Épingle l'écran de 100vh de l'astronaute
       pin: true,
       start: "top top",
       end: "+=500%",
@@ -35,18 +37,11 @@ export function animate(section, chapter) {
   });
 
   moonTimeline
-    .to(moonSection, {
-      duration: 10,
-    })
-    .set(walkCycle, {
-      xPercent: 0
-    })
-    // Synchronise la progression des pas avec la timeline principale
     .to(walkCycle, {
       progress: 1,
       ease: "none",
       duration: 10,
-    }, "<")
+    })
     .to(earthImg, {
       opacity: 0,
       yPercent: 100,

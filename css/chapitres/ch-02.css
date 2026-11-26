@@ -1,28 +1,39 @@
-.moon {
+.chapitre.moon {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* min-height au lieu de height pour ne pas couper le texte */
+  overflow: hidden;
+}
+
+.moon-stage {
   position: relative;
   width: 100%;
   height: 100vh;
   overflow: hidden;
 }
+
 .moon-earth-img {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Pour une balise <img> */
 }
+
 .sprite-container {
   position: absolute;
   bottom: 15%;
   left: 50%;
   transform: translateX(-50%);
-  width: 250px; /* Largeur d'UNE seule frame */
-  height: 750px; /* Hauteur d'UNE seule frame */
-  overflow: hidden; /* Cache les 7 autres frames */
+  width: 250px;
+  height: 750px;
+  overflow: hidden;
 }
+
 .sprite-img {
   display: block;
-  width: 800%; /* 100% * 8 frames */
+  width: 800%;
   height: 100%;
-  max-width: none; /* Empêche les resets CSS (ex: Tailwind) de bloquer la largeur à 100% */
+  max-width: none;
   object-fit: cover;
 }

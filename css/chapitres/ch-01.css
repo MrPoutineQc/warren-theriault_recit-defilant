@@ -76,7 +76,7 @@
 }
 
 :root {
-  --door-bg: #1a222d;
+  --door-bg: #b9b9b9;
   --hazard-yellow: #f5b300;
   --hazard-black: #111418;
   --metal-border: #313d4f;
@@ -94,7 +94,7 @@
   position: relative;
   width: 100%;
   height: 100vh;
-  border: 10px solid #232a35;
+  border: 10px solid #d1d1d1;
   border-radius: 8px;
   box-shadow:
     0 0 25px rgba(0, 0, 0, 0.8),
