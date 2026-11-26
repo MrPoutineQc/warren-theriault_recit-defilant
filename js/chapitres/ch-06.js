@@ -1,55 +1,55 @@
-// Importation de GSAP & Scrolltrigger
 import { gsap, ScrollTrigger } from "../main.js";
 
-// Permet de déclarer ScrollTrigger dans le fichier 
 gsap.registerPlugin(ScrollTrigger);
 
+export function createMedia(chapter) {
+  return ``;
+}
 
-gsap.set([
-    ".universe-title",
-    ".universe-final-text"
-], {
+export function animate(section, chapter) {
+  const universeTitle = section.querySelector(".universe-title");
+  const universeFinal = section.querySelector(".universe-final");
+  const universeFinalText = section.querySelector(".universe-final-text");
+
+  if (!universeTitle) return;
+
+  gsap.set([universeTitle, universeFinalText], {
     opacity: 0,
-    y: 40
-});
+    y: 40,
+  });
 
-// Timeline d'animation
-const universeTimeline = gsap.timeline({
+  const universeTimeline = gsap.timeline({
     scrollTrigger: {
-        trigger: ".universe",
-        start: "top top",
-        end: "+=2500",
-        scrub: 1,
-        pin: ".universe",
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        markers: true
-    }
-});
+      trigger: section,
+      start: "top top",
+      end: "+=2500",
+      scrub: 1,
+      pin: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      markers: true,
+    },
+  });
 
-// APPARITION INITIALE (Image & texte)
-
-universeTimeline.to(".universe-title", {
-    opacity: 1,
-    y: 0,
-    duration: 1
-});
-
-universeTimeline.to(".universe-final", {
-    opacity: 1,
-    y: 0,
-    duration: 1
-});
-
-universeTimeline.to(".universe-final-text", {
-    opacity: 1,
-    y: 0,
-    duration: 1
-});
-
-universeTimeline.to(".universe-title", {
-    opacity: 0,
-    y: 0,
-    duration: 1
-});
-
+  universeTimeline
+    .to(universeTitle, {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+    })
+    .to(universeFinal, {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+    })
+    .to(universeFinalText, {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+    })
+    .to(universeTitle, {
+      opacity: 0,
+      y: 0,
+      duration: 1,
+    });
+}

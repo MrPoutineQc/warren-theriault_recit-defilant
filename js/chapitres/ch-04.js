@@ -1,68 +1,70 @@
-// Importation de GSAP & Scrolltrigger
 import { gsap, ScrollTrigger } from "../main.js";
 
-// Permet de déclarer ScrollTrigger dans le fichier 
 gsap.registerPlugin(ScrollTrigger);
 
-// État initial
-gsap.set(".galaxy-img", {
+export function createMedia(chapter) {
+  return ``;
+}
+
+export function animate(section, chapter) {
+  const galaxyImg = section.querySelector(".galaxy-img");
+  const galaxyTitle = section.querySelector(".galaxy-title");
+  const galaxySubtitle = section.querySelector(".galaxy-subtitle");
+  const galaxyInfo = section.querySelector(".galaxy-info");
+
+  if (!galaxyImg) return;
+
+  // État initial ciblé dans la section
+  gsap.set(galaxyImg, {
     scale: 5,
     rotation: 0,
-    opacity: 0
-});
-
-
-gsap.set([
-    ".galaxy-title",
-    ".galaxy-subtitle",
-    ".galaxy-info"
-], {
     opacity: 0,
-    y: 40
-});
+  });
 
-// Timeline d'animation
-const galaxyTimeline = gsap.timeline({
+  gsap.set([galaxyTitle, galaxySubtitle, galaxyInfo], {
+    opacity: 0,
+    y: 40,
+  });
+
+  // Timeline d'animation
+  const galaxyTimeline = gsap.timeline({
     scrollTrigger: {
-        trigger: ".galaxy",
-        start: "top top",
-        end: "+=2500",
-        scrub: 1,
-        pin: ".galaxy",
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        markers: true
-    }
-});
+      trigger: section,
+      start: "top top",
+      end: "+=2500",
+      scrub: 1,
+      pin: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      markers: true,
+    },
+  });
 
-// APPARITION INITIALE (Image & texte)
-galaxyTimeline.to(".galaxy-img", {
-    scale: 1,
-    opacity: 1,
-    duration: 3,
-    ease: "power2.out"
-});
-
-galaxyTimeline.to(".galaxy-title", {
-    opacity: 1,
-    y: 0,
-    duration: 1
-});
-
-galaxyTimeline.to(".galaxy-subtitle", {
-    opacity: 1,
-    y: 0,
-    duration: 1
-});
-
-galaxyTimeline.to(".galaxy-info", {
-    opacity: 1,
-    y: 0,
-    duration: 1.5
-});
-
-galaxyTimeline.to(".galaxy-img", {
-    rotation: 360,
-    duration: 8,
-    ease: "none"
-});
+  galaxyTimeline
+    .to(galaxyImg, {
+      scale: 1,
+      opacity: 1,
+      duration: 3,
+      ease: "power2.out",
+    })
+    .to(galaxyTitle, {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+    })
+    .to(galaxySubtitle, {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+    })
+    .to(galaxyInfo, {
+      opacity: 1,
+      y: 0,
+      duration: 1.5,
+    })
+    .to(galaxyImg, {
+      rotation: 360,
+      duration: 8,
+      ease: "none",
+    });
+}
