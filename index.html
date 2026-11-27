@@ -1,350 +1,310 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Voyage</title>
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
 
-  <body>
-    <div id="particles-js"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyage</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
 
-    <!-- Le navigateur de chapitres par vue.js -->
-    <div id="navigation" v-cloak>
-      <nav class="chapitres-nav">
-        <ol>
-          <li v-for="(chapter, index) in chapters" :key="chapter.id">
-            <a
-              :href="'#' + chapter.id"
-              :class="{ actif: index === activeChapterIndex }"
-              @click.prevent="goTo(chapter.id), updateActive()"
-              >{{ chapter.titre }}</a
-            >
-          </li>
-        </ol>
-      </nav>
-    </div>
+<body>
+  <div id="particles-js"></div>
 
-    <div id="barre-progression" v-cloak>
-      <div
-        class="progression"
-        :style="{ transform: 'scaleX(' + progress + ')' }"
-      ></div>
-    </div>
+  <!-- Le navigateur de chapitres par vue.js -->
+  <div id="navigation" v-cloak>
+    <nav class="chapitres-nav">
+      <ol>
+        <li v-for="(chapter, index) in chapters" :key="chapter.id">
+          <a :href="'#' + chapter.id" :class="{ actif: index === activeChapterIndex }"
+            @click.prevent="goTo(chapter.id), updateActive()">{{ chapter.titre }}</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
 
-    <main id="recit">
+  <div id="barre-progression" v-cloak>
+    <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
+  </div>
 
-      <!-- HTML TERRE -->
-      <section id="ch-01" class="chapitre earth">
-        <div class="ch-01">
-          <h2 hidden>La Terre</h2>
-          <h2>Le grand départ : à la découverte de l’Univers</h2>
+  <main id="recit">
 
-          <p>
-            Pour quitter la Terre, le lanceur doit vaincre l'attraction
-            terrestre en atteignant la vitesse de libération d'environ 11,2
-            km/s. Les moteurs brûlent des centaines de tonnes d'ergols en
-            quelques minutes pour arracher la fusée au pas de tir et percer les
-            couches les plus denses de l'atmosphère.
-          </p>
-          <p>
-            À 100 kilomètres d'altitude, le vaisseau franchit la frontière
-            officielle de l'espace. L'air devient si rare que le ciel bascule du
-            bleu au noir absolu : sans molécules de gaz pour diffuser la lumière
-            du Soleil, l'espace révèle son obscurité permanente.
-          </p>
-          <p>
-            Le vaisseau se stabilise d'abord autour de la Terre pour vérifier
-            ses systèmes. Puis, un rallumage précis des moteurs — l'injection
-            trans-lunaire — propulse la capsule hors de l'orbite terrestre, sur
-            une trajectoire elliptique calculée pour croiser la route de la Lune
-            trois jours plus tard.
-          </p>
+    <!-- HTML TERRE -->
+    <section id="ch-01" class="chapitre earth">
+      <div class="ch-01">
+        <h2 hidden>La Terre</h2>
+        <h2>Le grand départ : à la découverte de l’Univers</h2>
 
-          <h3>En direction de la lune</h3>
-          <p>
-            Pendant 384 400 kilomètres, le vaisseau avance sur son élan dans le
-            vide spatial, soumis uniquement aux forces gravitationnelles
-            combinées de la Terre et de la Lune. À mi-chemin, l'attraction
-            terrestre diminue tandis que celle de la Lune prend progressivement
-            le relais.
-          </p>
-          <p>
-            À l'approche de l'astre, le vaisseau pivote et allume son moteur
-            principal à contre-sens pour freiner. Sans cette manœuvre, il
-            contournerait la Lune et repartirait dans l'espace. La gravité
-            lunaire, six fois plus faible que celle de la Terre, le capture
-            alors en orbite basse.
-          </p>
-          <p>
-            Dépourvue d'atmosphère, la Lune ne permet pas l'usage de parachutes.
-            L'atterrisseur utilise uniquement ses rétrofusées pour ralentir sa
-            chute verticale jusqu'à effleurer le régolithe — cette fine
-            poussière grise issue de milliards d'années d'impacts météoritiques.
-            La porte du sas est prête à s'ouvrir.
-          </p>
+        <p>
+          Pour quitter la Terre, le lanceur doit vaincre l'attraction
+          terrestre en atteignant la vitesse de libération d'environ 11,2
+          km/s. Les moteurs brûlent des centaines de tonnes d'ergols en
+          quelques minutes pour arracher la fusée au pas de tir et percer les
+          couches les plus denses de l'atmosphère.
+        </p>
+        <p>
+          À 100 kilomètres d'altitude, le vaisseau franchit la frontière
+          officielle de l'espace. L'air devient si rare que le ciel bascule du
+          bleu au noir absolu : sans molécules de gaz pour diffuser la lumière
+          du Soleil, l'espace révèle son obscurité permanente.
+        </p>
+        <p>
+          Le vaisseau se stabilise d'abord autour de la Terre pour vérifier
+          ses systèmes. Puis, un rallumage précis des moteurs — l'injection
+          trans-lunaire — propulse la capsule hors de l'orbite terrestre, sur
+          une trajectoire elliptique calculée pour croiser la route de la Lune
+          trois jours plus tard.
+        </p>
 
-          <img src="/assets/images/terre.jpg" alt="" class="earth-img" />
-          <img src="/assets/images/terre2.png" alt="" class="earth-img2" />
+        <h3>En direction de la lune</h3>
+        <p>
+          Pendant 384 400 kilomètres, le vaisseau avance sur son élan dans le
+          vide spatial, soumis uniquement aux forces gravitationnelles
+          combinées de la Terre et de la Lune. À mi-chemin, l'attraction
+          terrestre diminue tandis que celle de la Lune prend progressivement
+          le relais.
+        </p>
+        <p>
+          À l'approche de l'astre, le vaisseau pivote et allume son moteur
+          principal à contre-sens pour freiner. Sans cette manœuvre, il
+          contournerait la Lune et repartirait dans l'espace. La gravité
+          lunaire, six fois plus faible que celle de la Terre, le capture
+          alors en orbite basse.
+        </p>
+        <p>
+          Dépourvue d'atmosphère, la Lune ne permet pas l'usage de parachutes.
+          L'atterrisseur utilise uniquement ses rétrofusées pour ralentir sa
+          chute verticale jusqu'à effleurer le régolithe — cette fine
+          poussière grise issue de milliards d'années d'impacts météoritiques.
+          La porte du sas est prête à s'ouvrir.
+        </p>
 
-          <div class="iss-container">
-            <!-- L'image de l'ISS (cachée au début, derrière les portes) -->
-            <img
-              src="/assets/images/iss.png"
-              alt="Station spatiale internationale"
-              class="iss-img"
-            />
+        <img src="/assets/images/terre.jpg" alt="" class="earth-img" />
+        <img src="/assets/images/terre2.png" alt="" class="earth-img2" />
 
-            <!-- Le sas (au premier plan au départ) -->
-            <div class="doors">
-              <div class="sas-frame">
-                <div class="sas-light"></div>
+        <div class="iss-container">
+          <!-- L'image de l'ISS (cachée au début, derrière les portes) -->
+          <img src="/assets/images/iss.png" alt="Station spatiale internationale" class="iss-img" />
 
-                <div class="door-panel leftDoor">
-                  <div class="hazard-stripe"></div>
-                  <div class="window-half window-left"></div>
-                </div>
+          <!-- Le sas (au premier plan au départ) -->
+          <div class="doors">
+            <div class="sas-frame">
+              <div class="sas-light"></div>
 
-                <div class="door-panel rightDoor">
-                  <div class="hazard-stripe"></div>
-                  <div class="window-half window-right"></div>
-                </div>
+              <div class="door-panel leftDoor">
+                <div class="hazard-stripe"></div>
+                <div class="window-half window-left"></div>
+              </div>
+
+              <div class="door-panel rightDoor">
+                <div class="hazard-stripe"></div>
+                <div class="window-half window-right"></div>
               </div>
             </div>
           </div>
+        </div>
+        <img src="/assets/images/moon.png" alt="" class="moon-img" />
+      </div>
+    </section>
+
+    <!-- HTML LUNE -->
+    <section id="ch-02" class="chapitre moon">
+      <h2 hidden>La Lune</h2>
+      <div>
+        <div class="moon-stage">
+          <img src="./assets/images/lune.png" alt="" class="moon-earth-img" />
+          <div class="sprite-container">
+            <img class="sprite-img" src="./assets/images/spritesheet_astronaute.png" alt="Astronaute qui marche" />
+          </div>
+        </div>
+
+        <h2>L'envol depuis la Lune</h2>
+        <p>
+          Sans atmosphère pour freiner l'appareil et avec une gravité six fois
+          plus faible que sur Terre, le décollage lunaire demande une fraction
+          du carburant initial. Il suffit d'atteindre 2,38 km/s — la vitesse
+          de libération lunaire — pour s'arracher au régolithe et s'élancer
+          vers l'espace interplanétaire.
+        </p>
+        <p>
+          Après avoir dépassé l'orbite de la planète rouge, le vaisseau
+          s'engage dans la ceinture principale d'astéroïdes, entre Mars et
+          Jupiter. Contrairement aux idées reçues, cet espace est immense :
+          des millions de kilomètres séparent chaque bloc rocheux, vestige
+          d'une planète qui n'a jamais pu se former sous l'influence
+          gravitationnelle de Jupiter.
+        </p>
+        <p>
+          À près de 780 millions de kilomètres du Soleil trône Jupiter, la
+          plus massive des planètes. En frôlant son champ gravitationnel, le
+          vaisseau utilise l'effet de fronde : il emprunte une infime partie
+          de l'énergie orbitale de la géante gazeuse pour accélérer
+          gratuitement sans dépenser de carburant.
+        </p>
+        <p>
+          Propulsé à plus de 1,4 milliard de kilomètres de notre étoile,
+          l'appareil longe Saturne. Ses célèbres anneaux ne sont pas solides,
+          mais composés de milliards de fragments de glace et de roche — de la
+          taille d'un grain de poussière à celle d'une maison — maintenus en
+          équilibre par la danse gravitationnelle de ses lunes.
+        </p>
+        <p>
+          La lumière du Soleil devient pâle, réduite à une étoile brillante
+          parmi d'autres, et les températures plongent sous les -200 °C. Le
+          vaisseau croise Uranus, qui roule sur son orbite avec un axe incliné
+          à 98°, puis Neptune, balayée par les vents les plus violents du
+          Système solaire à plus de 2 000 km/h.
+        </p>
+        <p>
+          Au-delà de Neptune s'étend un vaste anneau glacé abritant des
+          planètes naines comme Pluton et des milliards de corps gelés. C'est
+          le réservoir des comètes à courte période et la mémoire intacte des
+          matériaux qui ont formé notre Système solaire il y a 4,6 milliards
+          d'années.
+        </p>
+        <p>
+          À environ 18 milliards de kilomètres de la Terre, le vent solaire —
+          ce flux continu de particules émis par notre étoile — s'essouffle et
+          se heurte au milieu interstellaire. En franchissant l'héliopause, le
+          vaisseau quitte officiellement la bulle protectrice du Soleil pour
+          entrer dans l'espace entre les étoiles.
           <img src="/assets/images/moon.png" alt="" class="moon-img" />
-        </div>
-      </section>
+        </p>
+      </div>
+    </section>
 
-      <!-- HTML LUNE -->
-      <section id="ch-02" class="chapitre moon">
-        <h2 hidden>La Lune</h2>
-        <div>
-          <div class="moon-stage">
-            <img src="./assets/images/lune.png" alt="" class="moon-earth-img" />
-            <div class="sprite-container">
-              <img
-                class="sprite-img"
-                src="./assets/images/spritesheet_astronaute.png"
-                alt="Astronaute qui marche"
-              />
-            </div>
+    <!-- HTML SYSTÈME SOLAIRE -->
+    <section id="ch-03" class="chapitre system">
+      <h2 hidden>Le système solaire</h2>
+      <img src="./assets/images/systeme.jpg" alt="" class="system-img" />
+
+      <h2>Le nuage d'Oort et les adieux au Soleil</h2>
+      <p>
+        Bien au-delà de l'héliopause, jusqu'à près d'une année-lumière,
+        s'étend le nuage d'Oort : une sphère titanesque composée de milliards
+        de noyaux cométaires glacés. Ici, l'attraction gravitationnelle du
+        Soleil est si faible que le moindre passage d'une étoile voisine
+        suffit à dévier l'un de ces astres vers le cœur du Système solaire.
+      </p>
+      <p>
+        Les kilomètres ne suffisent plus ; les distances se mesurent désormais
+        en années-lumière — la distance parcourue par la lumière en un an,
+        soit près de 9 460 milliards de kilomètres. À 4,24 années-lumière
+        apparaît notre plus proche voisine stellaire, Proxima du Centaure, une
+        naine rouge entourée de ses propres exoplanètes.
+      </p>
+      <p>
+        En poursuivant la traversée du bras d'Orion, le vaisseau évolue dans
+        la Bulle Locale, une cavité de gaz chaud et peu dense creusée il y a
+        des millions d'années par l'explosion de plusieurs supernovas. Plus
+        loin surgissent des nébuleuses comme celle d'Orion : d'immenses nuages
+        d'hydrogène et de poussières où la gravité contracte la matière pour
+        allumer de nouvelles étoiles.
+      </p>
+      <p>
+        En prenant de la hauteur hors du plan écliptique, la structure
+        d'ensemble se révèle. Notre Soleil n'est qu'une étoile parmi les 200 à
+        400 milliards que compte la Voie lactée. Le vaisseau surplombe un
+        gigantesque disque aplati de 100 000 années-lumière de diamètre,
+        structuré en bras spiraux — véritables ondes de densité où se
+        concentrent les étoiles jeunes et brillantes.
+      </p>
+      <p>
+        Au cœur de la spirale brille le bulbe galactique, une région
+        extrêmement dense peuplée d'étoiles âgées et entourée d'intenses
+        radiations. Tout au centre trône Sagittarius A*, un trou noir
+        supermassif d'une masse équivalente à plus de quatre millions de
+        soleils, point d'ancrage gravitationnel autour duquel toute la galaxie
+        pivote en quelque 230 millions d'années.
+      </p>
+      <p>
+        Sorti du disque lumineux jusque dans le halo externe — peuplé
+        d'anciens amas globulaires et baigné d'un vaste halo de matière noire
+        invisible —, le vaisseau embrasse d'un seul regard notre île-univers
+        tout entière. Au-delà de ce gouffre d'obscurité, d'autres points
+        lumineux apparaissent : ce ne sont plus des étoiles, mais d'autres
+        galaxies.
+      </p>
+    </section>
+
+    <!-- HTML GALAXIE -->
+    <section id="ch-04" class="chapitre galaxy">
+      <h2 hidden>La Galaxie</h2>
+      <div class="ch-04">
+        <h2 class="galaxy-title">
+          La cité des étoiles : naissance des galaxies
+        </h2>
+        <p class="galaxy-subtitle">Voie lactée</p>
+
+        <div class="galaxy-info">
+          <p class="galaxy-info-text">
+            La Voie lactée est née il y a environ 13,6 milliards d’années, peu après le Big Bang. Sous l’effet de la
+            gravité, d’immenses nuages de gaz et de poussières se sont regroupés pour former les premières étoiles, puis
+            de petites galaxies. Au fil du temps, ces galaxies ont fusionné pour donner naissance à notre galaxie
+            spirale, qui contient aujourd’hui des centaines de milliards d’étoiles. En son centre se trouve Sagittarius
+            A*, un trou noir supermassif. Il y a 4,6 milliards d’années, notre Soleil et notre système solaire se sont
+            formés dans l’un de ses bras spiraux.
+          </p>
+        </div>
+
+        <div class="galaxy-wrap">
+          <div class="galaxy-perspective">
+            <img class="galaxy-img" src="/assets/images/galaxie.png" alt="" />
           </div>
-
-          <h2>L'envol depuis la Lune</h2>
-          <p>
-            Sans atmosphère pour freiner l'appareil et avec une gravité six fois
-            plus faible que sur Terre, le décollage lunaire demande une fraction
-            du carburant initial. Il suffit d'atteindre 2,38 km/s — la vitesse
-            de libération lunaire — pour s'arracher au régolithe et s'élancer
-            vers l'espace interplanétaire.
-          </p>
-          <p>
-            Après avoir dépassé l'orbite de la planète rouge, le vaisseau
-            s'engage dans la ceinture principale d'astéroïdes, entre Mars et
-            Jupiter. Contrairement aux idées reçues, cet espace est immense :
-            des millions de kilomètres séparent chaque bloc rocheux, vestige
-            d'une planète qui n'a jamais pu se former sous l'influence
-            gravitationnelle de Jupiter.
-          </p>
-          <p>
-            À près de 780 millions de kilomètres du Soleil trône Jupiter, la
-            plus massive des planètes. En frôlant son champ gravitationnel, le
-            vaisseau utilise l'effet de fronde : il emprunte une infime partie
-            de l'énergie orbitale de la géante gazeuse pour accélérer
-            gratuitement sans dépenser de carburant.
-          </p>
-          <p>
-            Propulsé à plus de 1,4 milliard de kilomètres de notre étoile,
-            l'appareil longe Saturne. Ses célèbres anneaux ne sont pas solides,
-            mais composés de milliards de fragments de glace et de roche — de la
-            taille d'un grain de poussière à celle d'une maison — maintenus en
-            équilibre par la danse gravitationnelle de ses lunes.
-          </p>
-          <p>
-            La lumière du Soleil devient pâle, réduite à une étoile brillante
-            parmi d'autres, et les températures plongent sous les -200 °C. Le
-            vaisseau croise Uranus, qui roule sur son orbite avec un axe incliné
-            à 98°, puis Neptune, balayée par les vents les plus violents du
-            Système solaire à plus de 2 000 km/h.
-          </p>
-          <p>
-            Au-delà de Neptune s'étend un vaste anneau glacé abritant des
-            planètes naines comme Pluton et des milliards de corps gelés. C'est
-            le réservoir des comètes à courte période et la mémoire intacte des
-            matériaux qui ont formé notre Système solaire il y a 4,6 milliards
-            d'années.
-          </p>
-          <p>
-            À environ 18 milliards de kilomètres de la Terre, le vent solaire —
-            ce flux continu de particules émis par notre étoile — s'essouffle et
-            se heurte au milieu interstellaire. En franchissant l'héliopause, le
-            vaisseau quitte officiellement la bulle protectrice du Soleil pour
-            entrer dans l'espace entre les étoiles.
-            <img src="/assets/images/moon.png" alt="" class="moon-img" />
-          </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- HTML SYSTÈME SOLAIRE -->
-      <section id="ch-03" class="chapitre system">
-        <h2 hidden>Le système solaire</h2>
-        <img src="./assets/images/systeme.jpg" alt="" class="system-img" />
+    <!-- HTML TROU NOIR -->
+    <section id="ch-05" class="chapitre blackhole">
+      <h2 hidden>Le Trou Noir</h2>
+      <div class="ch-05">
+        <!-- Informations -->
+        <div class="blackhole-info">
+          <h2 class="blackhole-title">Le mystère des trous noirs</h2>
 
-        <h2>Le nuage d'Oort et les adieux au Soleil</h2>
-        <p>
-          Bien au-delà de l'héliopause, jusqu'à près d'une année-lumière,
-          s'étend le nuage d'Oort : une sphère titanesque composée de milliards
-          de noyaux cométaires glacés. Ici, l'attraction gravitationnelle du
-          Soleil est si faible que le moindre passage d'une étoile voisine
-          suffit à dévier l'un de ces astres vers le cœur du Système solaire.
-        </p>
-        <p>
-          Les kilomètres ne suffisent plus ; les distances se mesurent désormais
-          en années-lumière — la distance parcourue par la lumière en un an,
-          soit près de 9 460 milliards de kilomètres. À 4,24 années-lumière
-          apparaît notre plus proche voisine stellaire, Proxima du Centaure, une
-          naine rouge entourée de ses propres exoplanètes.
-        </p>
-        <p>
-          En poursuivant la traversée du bras d'Orion, le vaisseau évolue dans
-          la Bulle Locale, une cavité de gaz chaud et peu dense creusée il y a
-          des millions d'années par l'explosion de plusieurs supernovas. Plus
-          loin surgissent des nébuleuses comme celle d'Orion : d'immenses nuages
-          d'hydrogène et de poussières où la gravité contracte la matière pour
-          allumer de nouvelles étoiles.
-        </p>
-        <p>
-          En prenant de la hauteur hors du plan écliptique, la structure
-          d'ensemble se révèle. Notre Soleil n'est qu'une étoile parmi les 200 à
-          400 milliards que compte la Voie lactée. Le vaisseau surplombe un
-          gigantesque disque aplati de 100 000 années-lumière de diamètre,
-          structuré en bras spiraux — véritables ondes de densité où se
-          concentrent les étoiles jeunes et brillantes.
-        </p>
-        <p>
-          Au cœur de la spirale brille le bulbe galactique, une région
-          extrêmement dense peuplée d'étoiles âgées et entourée d'intenses
-          radiations. Tout au centre trône Sagittarius A*, un trou noir
-          supermassif d'une masse équivalente à plus de quatre millions de
-          soleils, point d'ancrage gravitationnel autour duquel toute la galaxie
-          pivote en quelque 230 millions d'années.
-        </p>
-        <p>
-          Sorti du disque lumineux jusque dans le halo externe — peuplé
-          d'anciens amas globulaires et baigné d'un vaste halo de matière noire
-          invisible —, le vaisseau embrasse d'un seul regard notre île-univers
-          tout entière. Au-delà de ce gouffre d'obscurité, d'autres points
-          lumineux apparaissent : ce ne sont plus des étoiles, mais d'autres
-          galaxies.
-        </p>
-      </section>
+          <p class="blackhole-subtitle">Sagittarius A*</p>
+        </div>
 
-      <!-- HTML GALAXIE -->
-      <section id="ch-04" class="chapitre galaxy">
-        <h2 hidden>La Galaxie</h2>
-        <div class="ch-04">
-          <h2 class="galaxy-title">
-            La cité des étoiles : naissance des galaxies
+        <!-- Visuel du trou noir -->
+        <div class="blackhole-wrap">
+          <img class="blackhole-img" src="/assets/images/trou-noir.png" alt="Trou noir Sagittarius A*" />
+        </div>
+
+        <!-- Graphique Chart.js -->
+        <div class="blackhole-chart">
+          <h2>Rayon de Schwarzschild</h2>
+          <p class="blackhole-description">Le rayon de Schwarzschild représente la limite autour d'un trou noir à partir de laquelle rien, pas même la
+            lumière, ne peut s'échapper.</p>
+          <div class="blackhole-chart-wrap">
+            <canvas id="blackholeChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HTML FRONTIÈRE UNIVERS -->
+    <section id="ch-06" class="chapitre universe">
+      <h2 hidden>Les Frontières</h2>
+      <div class="ch-06">
+        <!-- Informations -->
+        <div class="universe-info">
+          <h2 class="universe-title">
+            Aux frontières de l’infini : les origines de l’Univers
           </h2>
-          <p class="galaxy-subtitle">Voie lactée</p>
-
-          <div class="galaxy-info">
-            <p class="galaxy-info-text">
-              <span class="one">
-                La Voie lactée est née il y a environ 13,6 milliards d'années,
-                peu après le Big Bang, qui marque le début de l'Univers. À cette
-                époque, l'espace était principalement composé de gaz, notamment
-                d'hydrogène et d'hélium, ainsi que de poussières cosmiques.
-              </span>
-              <br />
-              <span class="two">
-                Sous l'effet de la gravité, d'immenses nuages de gaz et de
-                matière se sont progressivement rassemblés et condensés. Avec le
-                temps, ces nuages sont devenus suffisamment denses et chauds
-                pour former les premières étoiles. Peu à peu, ces étoiles se
-                sont regroupées pour former de petites galaxies qui ont ensuite
-                fusionné et grandi.
-              </span>
-              <br />
-              <span class="three">
-                Au fil de milliards d'années, ces regroupements ont donné
-                naissance à la Voie lactée, une immense galaxie spirale composée
-                de centaines de milliards d'étoiles, de planètes, de gaz et de
-                poussières. En son centre se trouve un trou noir supermassif
-                appelé Sagittarius A*.
-              </span>
-              <br />
-              <span class="four">
-                Bien plus tard, il y a environ 4,6 milliards d'années, un nuage
-                de gaz et de poussière s'est effondré dans l'un de ses bras
-                spiraux, donnant naissance à notre Soleil et à notre système
-                solaire. Aujourd'hui, la Voie lactée continue d'évoluer et de
-                former de nouvelles étoiles.
-              </span>
-            </p>
-          </div>
-
-          <div class="galaxy-wrap">
-            <div class="galaxy-perspective">
-              <img class="galaxy-img" src="/assets/images/galaxie.png" alt="" />
-            </div>
-          </div>
         </div>
-      </section>
 
-      <!-- HTML TROU NOIR -->
-      <section id="ch-05" class="chapitre blackhole">
-        <h2 hidden>Le Trou Noir</h2>
-        <div class="ch-05">
-          <!-- Informations -->
-          <div class="blackhole-info">
-            <h2 class="blackhole-title">Le mystère des trous noirs</h2>
-
-            <p class="blackhole-subtitle">Sagittarius A*</p>
-          </div>
-
-          <!-- Visuel du trou noir -->
-          <div class="blackhole-wrap">
-            <img
-              class="blackhole-img"
-              src="/assets/images/trou-noir.png"
-              alt="Trou noir Sagittarius A*"
-            />
-          </div>
-
-          <!-- Graphique Chart.js -->
-          <div class="blackhole-chart">
-            <h3>Rayon de Schwarzschild</h3>
-            <div class="blackhole-chart-wrap">
-              <canvas id="blackholeChart"></canvas>
-            </div>
-          </div>
+        <!-- Question -->
+        <div class="universe-final">
+          <p class="universe-final-text">Et si rien ne s'arrêtait ici ?</p>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <!-- HTML FRONTIÈRE UNIVERS -->
-      <section id="ch-06" class="chapitre universe">
-        <h2 hidden>Les Frontières</h2>
-        <div class="ch-06">
-          <!-- Informations -->
-          <div class="universe-info">
-            <h2 class="universe-title">
-              Aux frontières de l’infini : les origines de l’Univers
-            </h2>
-          </div>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script type="module" src="js/main.js" defer></script>
+</body>
 
-          <!-- Question -->
-          <div class="universe-final">
-            <p class="universe-final-text">Et si rien ne s'arrêtait ici ?</p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script type="module" src="js/main.js" defer></script>
-  </body>
 </html>

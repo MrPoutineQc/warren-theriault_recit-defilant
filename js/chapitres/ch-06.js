@@ -37,6 +37,11 @@ export function animate(section, chapter) {
       y: 0,
       duration: 1,
     })
+    .to(universeTitle, {
+      opacity: 0,
+      y: 0,
+      duration: 1,
+    })
     .to(universeFinal, {
       opacity: 1,
       y: 0,
@@ -47,9 +52,5 @@ export function animate(section, chapter) {
       y: 0,
       duration: 1,
     })
-    .to(universeTitle, {
-      opacity: 0,
-      y: 0,
-      duration: 1,
-    });
+
 }

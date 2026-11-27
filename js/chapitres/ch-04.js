@@ -44,7 +44,7 @@ export function animate(section, chapter) {
     .to(galaxyImg, {
       scale: 1,
       opacity: 1,
-      duration: 3,
+      duration: 15,
       ease: "power2.out",
     })
     .to(galaxyTitle, {
@@ -64,7 +64,7 @@ export function animate(section, chapter) {
     })
     .to(galaxyImg, {
       rotation: 360,
-      duration: 8,
+      duration: 15,
       ease: "none",
     });
 }

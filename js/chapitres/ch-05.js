@@ -34,7 +34,7 @@ export function animate(section, chapter) {
     scrollTrigger: {
       trigger: section,
       start: "top top",
-      end: "+=8000",
+      end: "+=8500",
       scrub: 1,
       pin: true,
       anticipatePin: 1,
@@ -61,6 +61,7 @@ export function animate(section, chapter) {
       y: 0,
       duration: 2,
     })
+
     // ENTRÉE DANS LE TROU NOIR
     .to([blackholeTitle, blackholeSubtitle], {
       opacity: 0,
@@ -73,13 +74,15 @@ export function animate(section, chapter) {
       duration: 10,
       ease: "power2.in",
     })
+
     // INTÉRIEUR DU TROU NOIR
     .to(blackholeChart, {
       opacity: 1,
       y: 0,
       duration: 3,
     })
-    .to({}, { duration: 25 })
+    .to({}, { duration: 10 })
+
     // SORTIE DU TROU NOIR
     .to(blackholeChart, {
       opacity: 0,
@@ -94,13 +97,36 @@ export function animate(section, chapter) {
     .to(blackholeTitle, {
       opacity: 1,
       y: 0,
-      duration: 2,
+      duration: 5,
     })
     .to(blackholeSubtitle, {
       opacity: 1,
       y: 0,
+      duration: 5,
+    })
+
+
+    // DISPARATION
+    .to(blackholeTitle, {
+      opacity: 0,
+      y: 0,
       duration: 2,
-    });
+    })
+    .to(blackholeSubtitle, {
+      opacity: 0,
+      y: 0,
+      duration: 2,
+    })
+
+    .to(blackholeImg, {
+      scale: 5,
+      opacity: 0,
+      duration: 4,
+      ease: "power2.out",
+    })
+
+    .to({}, { duration: 5 })
+
 
   // --- INITIALISATION DU GRAPHIQUE CHART.JS ---
   if (ctx) {
