@@ -164,3 +164,20 @@ function createProgressBar() {
     },
   }).mount("#barre-progression");
 }
+
+// js/chapitres/ch-01.js (ou dans main.js)
+const url = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=1";
+
+async function prochainLancement() {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Lancement introuvable (" + response.status + ")");
+  }
+  const data = await response.json();
+  console.log(data); // d'abord, regardez ce qui arrive
+  return data.results[0].name; // 1 seule valeur (le nom du prochain lancement)
+}
+
+prochainLancement().then((nomLancement) => {
+  document.getElementById("liste-lancements").textContent = nomLancement;
+});

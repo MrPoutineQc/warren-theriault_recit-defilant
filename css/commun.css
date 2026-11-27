@@ -1,109 +1,146 @@
 body {
-    margin: 0;
-    min-height: 100vh;
-    background: black;
-    font-family: var(--space-font);
+  margin: 0;
+  min-height: 100vh;
+  background: black;
+  font-family: var(--space-font);
 }
 
 main {
-    position: relative;
-    min-height: 100vh;
-    background-color: transparent;
-    z-index: 1;
+  position: relative;
+  min-height: 100vh;
+  background-color: transparent;
+  z-index: 1;
 }
 
 /* Étoiles */
 #particles-js {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    background-color: #000000;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background-color: #000000;
 }
-
-
 
 /* Navigateur de chapitres */
 [v-cloak] {
-    display: none;
+  display: none;
 }
 
 .chapitres-nav {
-    position: fixed;
-    top: 50%;
-    right: 2rem;
-    transform: translateY(-50%);
-    padding: 1.25rem 1.5rem;
-    background: rgba(8, 13, 30, 0.65);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(110, 180, 255, 0.22);
-    border-radius: 14px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(110, 180, 255, 0.05);
-    z-index: 100;
+  position: fixed;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  padding: 1.25rem 1.5rem;
+  background: rgba(8, 13, 30, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(110, 180, 255, 0.22);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(110, 180, 255, 0.05);
+  z-index: 100;
 }
 
 .chapitres-nav ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .chapitres-nav a {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: rgba(215, 230, 255, 0.65);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: color 0.25s ease, text-shadow 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgba(215, 230, 255, 0.65);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease;
 }
 
 .chapitres-nav a::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(150, 190, 255, 0.35);
-    transition: 0.25s ease;
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(150, 190, 255, 0.35);
+  transition: 0.25s ease;
 }
 
 .chapitres-nav a:hover {
-    color: #ffffff;
+  color: #ffffff;
 }
 
 .chapitres-nav a.actif {
-    color: #7dd3fc;
-    font-weight: 700;
-    text-shadow: 0 0 12px rgba(125, 211, 252, 0.6);
+  color: #7dd3fc;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(125, 211, 252, 0.6);
 }
 
 .chapitres-nav a.actif::before {
-    background: #7dd3fc;
-    box-shadow: 0 0 10px #7dd3fc;
-    transform: scale(1.4);
+  background: #7dd3fc;
+  box-shadow: 0 0 10px #7dd3fc;
+  transform: scale(1.4);
 }
 
 .progression {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 100;
-    height: 4px;
-    background: linear-gradient(90deg, #4f46e5, #38bdf8, #a5f3fc);
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
-    transform-origin: left;
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 4px;
+  background: linear-gradient(90deg, #4f46e5, #38bdf8, #a5f3fc);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+  transform-origin: left;
+}
+
+#liste-lancements {
+  position: absolute;
+  z-index: 2;
+  max-width: 800px;
+  min-width: 600px;
+  margin: 10px auto;
+  padding: 0 20px;
+  color: #f1f5f9;
+}
+
+.carte {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-left: 4px solid #38bdf8;
+}
+.carte h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.2rem;
+}
+.carte p {
+  margin: 4px 0;
+  color: #cbd5e1;
+}
+.badge {
+  display: inline-block;
+  background: #0284c7;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-top: 8px;
 }
 
 /* Fait disparaitre la liste sur mobile */
 @media (max-width: 1024px) {
-    .chapitres-nav {
-        display: none;
-    }
+  .chapitres-nav {
+    display: none;
+  }
 }
