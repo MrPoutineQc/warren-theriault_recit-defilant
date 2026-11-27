@@ -104,6 +104,9 @@ export function animate(section, chapter) {
 
   // --- INITIALISATION DU GRAPHIQUE CHART.JS ---
   if (ctx) {
+    const styles = getComputedStyle(document.documentElement);
+    const getVar = (name) => styles.getPropertyValue(name).trim();
+
     new Chart(ctx, {
       type: "bar",
       data: {
@@ -112,8 +115,8 @@ export function animate(section, chapter) {
           {
             label: "Rayon de Schwarzschild (échelle illustrative)",
             data: [0.009, 3, 12000000, 19000000000],
-            backgroundColor: "rgba(168, 85, 247, 0.5)",
-            borderColor: "rgba(192, 132, 252, 1)",
+            backgroundColor: getVar("--ui-active-glow"),
+            borderColor: getVar("--ui-active"),
             borderWidth: 2,
             borderRadius: 6,
           },
@@ -125,19 +128,19 @@ export function animate(section, chapter) {
         plugins: {
           legend: {
             labels: {
-              color: "#ffffff",
+              color: getVar("--ui-text-hover"),
             },
           },
         },
         scales: {
           x: {
-            ticks: { color: "#cbd5e1" },
-            grid: { color: "rgba(255, 255, 255, 0.1)" },
+            ticks: { color: getVar("--ui-text") },
+            grid: { color: getVar("--ui-border") },
           },
           y: {
             type: "logarithmic",
-            ticks: { color: "#cbd5e1" },
-            grid: { color: "rgba(255, 255, 255, 0.1)" },
+            ticks: { color: getVar("--ui-text") },
+            grid: { color: getVar("--ui-border") },
           },
         },
       },

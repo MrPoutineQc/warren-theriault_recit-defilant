@@ -10,5 +10,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap');
 
 :root {
-    --space-font: "Space Grotesk", sans-serif;;
+    /* FONT */
+    --space-font: "Space Grotesk", sans-serif;
+    ;
+
+    /* Fond */
+    --bg-space: #04060c;
+
+    /* UI */
+    --ui-bg: rgba(8, 13, 30, 0.65);
+    --ui-border: rgba(110, 180, 255, 0.22);
+    --ui-shadow: rgba(0, 0, 0, 0.5);
+    --ui-inset-glow: rgba(110, 180, 255, 0.05);
+    --ui-text: rgba(215, 230, 255, 0.65);
+    --ui-text-hover: #ffffff;
+    --ui-dot: rgba(150, 190, 255, 0.35);
+    --ui-active: #7dd3fc;
+    --ui-active-glow: rgba(125, 211, 252, 0.6);
+    --ui-progress-glow: rgba(56, 189, 248, 0.75);
 }
