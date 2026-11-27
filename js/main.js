@@ -177,3 +177,5 @@ async function loadNextLaunch() {
   console.log(data); // d'abord, regardez ce qui arrive
   return data.results[0].name; // 1 seule valeur (le nom du prochain lancement)
 }
+
+loadNextLaunch().then(nom => console.log("Prochain lancement :", nom));
