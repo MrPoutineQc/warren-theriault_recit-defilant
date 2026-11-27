@@ -10,9 +10,14 @@ export function createMedia(chapter) {
 export function animate(section, chapter) {
   const moonStage = section.querySelector(".moon-stage");
   const spriteImg = section.querySelector(".sprite-img");
+  const spriteContainer = section.querySelector(".sprite-container");
   const earthImg = section.querySelector(".moon-earth-img");
 
   if (!moonStage || !spriteImg) return;
+
+  gsap.set(spriteImg, {
+    yPercent: -33.333, // Monte à -34 ou -34.5 si les bottes de la 1re ligne débordent
+  });
 
   const walkCycle = gsap.to(spriteImg, {
     xPercent: -87.5,
@@ -37,14 +42,29 @@ export function animate(section, chapter) {
   });
 
   moonTimeline
+    .set(spriteContainer, {
+      xPercent: -200
+    })
+    .to(
+      spriteContainer,
+      {
+        xPercent: 100,
+        duration: 10,
+      }
+    )
     .to(walkCycle, {
       progress: 1,
       ease: "none",
       duration: 10,
-    })
+    },"<")
     .to(earthImg, {
       opacity: 0,
       yPercent: 100,
       duration: 10,
-    });
+    })
+    .to(spriteContainer, {
+      opacity: 0,
+      yPercent: 100,
+      duration: 10,
+    }, "<");
 }
