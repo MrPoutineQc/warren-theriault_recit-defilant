@@ -1,9 +1,12 @@
 // GSAP Core
 import { gsap } from "https://esm.sh/gsap@3.12.5";
 
-// Chart.js 
+// Chart.js
 
-import { Chart, registerables } from 'https://cdn.jsdelivr.net/npm/chart.js@4.6.1/+esm'
+import {
+  Chart,
+  registerables,
+} from "https://cdn.jsdelivr.net/npm/chart.js@4.6.1/+esm";
 Chart.register(...registerables);
 
 // Plugins gratuits
@@ -21,7 +24,7 @@ gsap.registerPlugin(
   Observer,
   ScrollTrigger,
   ScrollToPlugin,
-  TextPlugin
+  TextPlugin,
 );
 
 // Exportation de la librarie GSAP et Chart pour qu'elle puisse être utilisé dans les autres fichiers JavaScript
@@ -33,7 +36,7 @@ export {
   ScrollTrigger,
   ScrollToPlugin,
   TextPlugin,
-  Chart
+  Chart,
 };
 
 export default gsap;
@@ -76,10 +79,48 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Fetch JSON
+
+async function loadProjects() {
+  const response = await fetch("data/data.json");
+  if (!response.ok) {
+    throw new Error(`Erreur HTTP : ${response.status}`);
+  }
+  return await response.json();
+}
+
+function renderChapters(chapters) {
+  const main = document.querySelector("main");
+
+  chapters.forEach((chapitre) => {
+    main.insertAdjacentHTML(
+      "beforeend",
+      `
+      <article>
+        <h2>${chapitre.title}</h2>
+      </article>
+      `
+    );
+  });
+}
+
+async function init() {
+  try {
+    const data = await loadProjects();
+    renderChapters(data.chapters);
+    console.log(data.chapters)
+  } catch (error) {
+    console.error(error);
+    document.querySelector(".projects__grid").innerHTML =
+      "<p>Les projets n’ont pas pu être chargés.</p>";
+  }
+}
+
+init();
 
 // ----- Permet de lire le fichier JSON de la configuration des Particules ----- //
-particlesJS.load('particles-js', 'data/particles.json', function () {
-  console.log('callback - particles.js config loaded');
+particlesJS.load("particles-js", "data/particles.json", function () {
+  console.log("callback - particles.js config loaded");
 });
 
 // ----- COMPOSANT VUE.JS ----- //
@@ -101,7 +142,7 @@ function createNavigation(chaptersArr) {
     data() {
       return {
         chapters: chaptersArr,
-        activeChapterIndex: 0
+        activeChapterIndex: 0,
       };
     },
 
@@ -109,7 +150,7 @@ function createNavigation(chaptersArr) {
       // Cette méthode est appelée quand on clique sur un chapitre, et fait défiler la page jusqu'à ce chapitre
       goTo(id) {
         const reduced = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
+          "(prefers-reduced-motion: reduce)",
         ).matches;
         document.getElementById(id).scrollIntoView({
           behavior: reduced ? "auto" : "smooth",
@@ -140,11 +181,10 @@ function createNavigation(chaptersArr) {
 // Fonction de création de la barre de progression
 function createProgressBar() {
   return Vue.createApp({
-
     data() {
       return {
-        progress: 0
-      }
+        progress: 0,
+      };
     },
 
     methods: {
@@ -153,7 +193,6 @@ function createProgressBar() {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         this.progress = max > 0 ? window.scrollY / max : 0;
       },
-
     },
 
     mounted() {
@@ -165,17 +204,14 @@ function createProgressBar() {
   }).mount("#barre-progression");
 }
 
-// js/chapitres/ch-01.js (ou dans main.js)
-const LAUNCH_URL = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=1";
+// const LAUNCH_URL = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=1";
 
-async function loadNextLaunch() {
-  const response = await fetch(LAUNCH_URL);
-  if (!response.ok) {
-    throw new Error("Lancement introuvable (" + response.status + ")");
-  }
-  const data = await response.json();
-  console.log(data); // d'abord, regardez ce qui arrive
-  return data.results[0].name; // 1 seule valeur (le nom du prochain lancement)
-}
-
-loadNextLaunch().then(nom => console.log("Prochain lancement :", nom));
+// async function loadNextLaunch() {
+//   const response = await fetch(LAUNCH_URL);
+//   if (!response.ok) {
+//     throw new Error("Lancement introuvable (" + response.status + ")");
+//   }
+//   const data = await response.json();
+//   console.log(data); // d'abord, regardez ce qui arrive
+//   return data.results[0].name; // 1 seule valeur (le nom du prochain lancement)
+// }
