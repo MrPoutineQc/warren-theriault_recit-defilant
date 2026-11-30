@@ -38,8 +38,8 @@
 
     .galaxy-info {
         position: absolute;
-        top: 40%;
-        left: 2vw;
+        top: 50%;
+        left: 1vw;
         transform: translateY(-50%);
         z-index: 3;
         display: flex;
@@ -48,25 +48,24 @@
 
 
         .galaxy-info-text {
-            color: white;
-            text-align: left;
+            position: relative;
+            margin: 0;
+            color: var(--ui-text-hover);
             font-size: large;
-            background-color: var(--ui-bg);
-            border: 1px solid var(--ui-border);
+            line-height: 1.5;
+            text-align: justify;
+            background: linear-gradient(to right, var(--ui-bg) 10%, var(--ui-bg) 50%, transparent 100%);
+            border-left: 2px solid var(--ui-active);
             border-radius: 14px;
             padding: 1vw;
         }
 
-    }
+        .galaxy-info-text::first-letter {
+            font-size: 1.5em;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+        }
 
-    .galaxy-info::before {
-        content: "";
-        display: inline-block;
-        vertical-align: middle;
-        background-color: var(--ui-active);
-        height: 100px;
-        width: 3px;
-        height: 20rem;
     }
 
 
