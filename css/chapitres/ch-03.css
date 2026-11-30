@@ -1,22 +1,249 @@
-.chapitre.system {
-  position: relative;
+/* ===== CHAPITRE 3 : SYSTÈME SOLAIRE (STYLE MAQUETTE) ===== */
+.ch-03 {
   width: 100%;
-  height: 100vh;
-  overflow: hidden;
+  color: #ffffff;
 }
 
-.system-img {
-  position: absolute;
-  inset: 0;
+/* Bloc plein écran noir avec le Soleil coupé à gauche */
+.solar-hero {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  min-height: 100vh;
+  overflow: hidden; /* Coupe proprement le Soleil sur le bord gauche */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4rem 2rem 6rem;
+}
+
+/* Titre et sous-titre centrés en haut */
+.solar-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.solar-title {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+  color: #ffffff;
   opacity: 0;
-  z-index: 0;
 }
 
-.chapitre.system h2,
-.chapitre.system p {
+.solar-subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  color: #e2e8f0;
+  opacity: 0;
+}
+
+/* Alignement horizontal des planètes sur toute la largeur */
+.solar-lineup {
   position: relative;
-  z-index: 1;
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 13vw; /* Laisse l'espace pour le demi-Soleil à gauche */
+  padding-right: 2vw;
+  margin: auto 0;
+  opacity: 0;
+}
+
+.planet-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.planet-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.planet-btn:hover,
+.planet-btn:focus-visible {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.75));
+  outline: none;
+}
+
+/* Soleil géant collé et coupé sur le bord gauche */
+.planet-btn.sun {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 26vw;
+  min-width: 240px;
+  max-width: 440px;
+  transform: translate(-52%, -50%);
+}
+
+.planet-btn.sun:hover,
+.planet-btn.sun:focus-visible {
+  transform: translate(-50%, -50%) scale(1.04);
+  filter: drop-shadow(0 0 30px rgba(255, 165, 0, 0.85));
+}
+
+/* Proportions relatives fidèles à ton visuel (en vw pour s'adapter à l'écran) */
+.planet-btn.mercury      { width: 2.4vw; min-width: 22px; }
+.planet-btn.venus        { width: 4.5vw; min-width: 38px; }
+.planet-btn.earth-planet { width: 5.8vw; min-width: 48px; }
+.planet-btn.mars         { width: 4.2vw; min-width: 35px; }
+.planet-btn.jupiter      { width: 11.5vw; min-width: 90px; }
+.planet-btn.saturn       { width: 15.5vw; min-width: 120px; }
+.planet-btn.uranus       { width: 5.6vw; min-width: 46px; }
+.planet-btn.neptune      { width: 5.5vw; min-width: 45px; }
+
+
+/* ===== PANNEAU D'INFORMATION EN HAUT À GAUCHE (SANS SCROLL) ===== */
+.planet-card {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  z-index: 10;
+  width: min(340px);
+  height: 25vh;
+  padding: 1.25rem 2.5rem 1.25rem 1.4rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 15, 25, 0.88);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+  overflow: visible; /* Aucun scroll interne */
+  animation: fadeInCard 0.2s ease-out;
+}
+
+.planet-card[hidden] {
+  display: none;
+}
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.planet-card-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.planet-card-close:hover {
+  color: #ffffff;
+}
+
+.planet-card-type {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  margin-bottom: 0.2rem;
+}
+
+.planet-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.planet-stats {
+  list-style: none;
+  padding: 0.65rem 0.8rem;
+  margin: 0 0 0.85rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+}
+
+.planet-card p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin: 0;
+  width:min(340px);
+}
+
+/* Halo persistant sur la planète actuellement sélectionnée */
+.planet-btn.is-active {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.9));
+}
+.planet-btn.sun.is-active {
+  transform: translate(-50%, -50%) scale(1.04);
+  filter: drop-shadow(0 0 30px rgba(255, 165, 0, 0.9));
+}
+
+
+/* Conteneur des textes narratifs superposés en bas pendant le pin */
+.solar-narrative-stage {
+  position: absolute;
+  width: 100%;
+  max-width: 960px;
+  min-height: 110px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  bottom: 220px;
+  left: 50%;
+  transform: translate(-50%, 0%);
+}
+
+.solar-narration-step {
+  grid-area: 1 / 1; /* Empile tous les paragraphes exactement au même endroit */
+  opacity: 0;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+  color: #e2e8f0;
+  background: rgba(10, 14, 26, 0.72);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+/* Réserve la hauteur du titre avant que TextPlugin ne l'écrive */
+.solar-title {
+  min-height: 1.2em;
+}
+
+.planet-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
