@@ -37,3 +37,31 @@
   max-width: none;
   object-fit: cover;
 }
+
+.moon-narrative-stage {
+  position: absolute;
+  width: 100%;
+  max-width: 960px;
+  min-height: 110px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  bottom: 50px;
+  left: 50%;
+  transform: translate(-50%, 0%);
+}
+
+.moon-narration-step {
+  grid-area: 1 / 1; /* Empile tous les paragraphes exactement au même endroit */
+  opacity: 0;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+  color: #e2e8f0;
+  background: rgba(10, 14, 26, 0.72);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+}
