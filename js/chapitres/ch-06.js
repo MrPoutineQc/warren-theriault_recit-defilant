@@ -3,7 +3,20 @@ import { gsap, ScrollTrigger } from "../main.js";
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  return ``;
+  return `<div class="ch-06">
+      <!-- Informations -->
+      <div class="universe-info">
+        <h2 class="universe-title">
+          Aux frontières de l’infini : les origines de l’Univers
+        </h2>
+      </div>
+
+      <!-- Question -->
+      <div class="universe-final">
+        <p class="universe-final-text">Et si rien ne s'arrêtait ici ?</p>
+      </div>
+    </div>
+  `;
 }
 
 export function animate(section, chapter) {

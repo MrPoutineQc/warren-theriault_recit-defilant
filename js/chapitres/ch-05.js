@@ -5,7 +5,28 @@ Chart.register(...registerables);
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  return ``;
+  const [blackholeImg] = chapter.images;
+
+  return `
+    <div class="ch-05">
+      <div class="blackhole-info">
+        <h2 class="blackhole-title">${chapter.sousTitre}</h2>
+        <p class="blackhole-subtitle">${chapter.etiquette}</p>
+      </div>
+
+      <div class="blackhole-wrap">
+        <img class="${blackholeImg.class}" src="${blackholeImg.src}" alt="${blackholeImg.alt}" />
+      </div>
+
+      <div class="blackhole-chart">
+        <h2>${chapter.graphique.titre}</h2>
+        <p class="blackhole-description">${chapter.graphique.description}</p>
+        <div class="blackhole-chart-wrap">
+          <canvas id="${chapter.graphique.canvasId}"></canvas>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 export function animate(section, chapter) {

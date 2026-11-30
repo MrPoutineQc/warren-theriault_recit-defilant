@@ -3,7 +3,18 @@ import { gsap, ScrollTrigger } from "../main.js";
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  return ``;
+  const [systemImg] = chapter.images;
+
+  const paragraphesHtml = chapter.paragraphes
+    .map((p) => `<p>${p}</p>`)
+    .join("");
+
+  return `
+    <img src="${systemImg.src}" alt="${systemImg.alt}" class="${systemImg.class}" />
+
+    <h2>${chapter.sousTitre}</h2>
+    ${paragraphesHtml}
+  `;
 }
 
 export function animate(section, chapter) {

@@ -3,7 +3,24 @@ import { gsap, ScrollTrigger } from "../main.js";
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  return ``;
+  const [galaxyImg] = chapter.images;
+
+  return `
+    <div class="ch-04">
+      <h2 class="galaxy-title">${chapter.sousTitre}</h2>
+      <p class="galaxy-subtitle">${chapter.etiquette}</p>
+
+      <div class="galaxy-info">
+        <p class="galaxy-info-text">${chapter.texte}</p>
+      </div>
+
+      <div class="galaxy-wrap">
+        <div class="galaxy-perspective">
+          <img class="${galaxyImg.class}" src="${galaxyImg.src}" alt="${galaxyImg.alt}" />
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 export function animate(section, chapter) {

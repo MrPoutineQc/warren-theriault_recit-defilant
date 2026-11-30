@@ -3,7 +3,51 @@ import { gsap, ScrollTrigger } from "../main.js";
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  return ``;
+  const [terre1, terre2, iss, moon] = chapter.images;
+
+  const paragraphesPart1 = chapter.sections[0].paragraphes
+    .map((p, index) => `<p${index === 0 ? ' class="ch-01-txt-1"' : ""}>${p}</p>`)
+    .join("");
+
+  const paragraphesPart2 = chapter.sections[1].paragraphes
+    .map((p) => `<p>${p}</p>`)
+    .join("");
+
+  return `
+    <div class="ch-01">
+      <h2>${chapter.sousTitre}</h2>
+
+      ${paragraphesPart1}
+
+      <h3>${chapter.sections[1].titreSection}</h3>
+      ${paragraphesPart2}
+
+      <img src="${terre1.src}" alt="${terre1.alt}" class="${terre1.class}" />
+      <img src="${terre2.src}" alt="${terre2.alt}" class="${terre2.class}" />
+
+      <div class="iss-container">
+        <img src="${iss.src}" alt="${iss.alt}" class="${iss.class}" />
+
+        <div class="doors">
+          <div class="sas-frame">
+            <div class="sas-light"></div>
+
+            <div class="door-panel leftDoor">
+              <div class="hazard-stripe"></div>
+              <div class="window-half window-left"></div>
+            </div>
+
+            <div class="door-panel rightDoor">
+              <div class="hazard-stripe"></div>
+              <div class="window-half window-right"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <img src="${moon.src}" alt="${moon.alt}" class="${moon.class}" />
+    </div>
+  `;
 }
 
 export function animate(section, chapter) {

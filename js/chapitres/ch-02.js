@@ -3,8 +3,30 @@ import { gsap, ScrollTrigger } from "../main.js";
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  // Votre HTML ici...
-  return ``;
+  const [lune, astronaute, moon] = chapter.images;
+
+  const paragraphesHtml = chapter.paragraphes
+    .map((p, index) => {
+      if (index === chapter.paragraphes.length - 1) {
+        return `<p>${p} <img src="${moon.src}" alt="${moon.alt}" class="${moon.class}" /></p>`;
+      }
+      return `<p>${p}</p>`;
+    })
+    .join("");
+
+  return `
+    <div>
+      <div class="moon-stage">
+        <img src="${lune.src}" alt="${lune.alt}" class="${lune.class}" />
+        <div class="sprite-container">
+          <img class="${astronaute.class}" src="${astronaute.src}" alt="${astronaute.alt}" />
+        </div>
+      </div>
+
+      <h2>${chapter.sousTitre}</h2>
+      ${paragraphesHtml}
+    </div>
+  `;
 }
 
 export function animate(section, chapter) {
