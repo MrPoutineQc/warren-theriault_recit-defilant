@@ -26,10 +26,10 @@
         }
       ],
       "images": [
-        { "src": "/assets/images/terre.jpg", "alt": "", "class": "earth-img" },
-        { "src": "/assets/images/terre2.png", "alt": "", "class": "earth-img2" },
-        { "src": "/assets/images/iss.png", "alt": "Station spatiale internationale", "class": "iss-img" },
-        { "src": "/assets/images/moon.png", "alt": "", "class": "moon-img" }
+        { "src": "./assets/images/terre.jpg", "alt": "", "class": "earth-img" },
+        { "src": "./assets/images/terre2.png", "alt": "", "class": "earth-img2" },
+        { "src": "./assets/images/iss.png", "alt": "Station spatiale internationale", "class": "iss-img" },
+        { "src": "./assets/images/moon.png", "alt": "", "class": "moon-img" }
       ]
     },
     {
@@ -48,8 +48,7 @@
       ],
       "images": [
         { "src": "./assets/images/lune.png", "alt": "", "class": "moon-earth-img" },
-        { "src": "./assets/images/marche_astronaute.png", "alt": "Astronaute qui marche", "class": "sprite-img" },
-        { "src": "/assets/images/moon.png", "alt": "", "class": "moon-img" }
+        { "src": "./assets/images/marche_astronaute.png", "alt": "Astronaute qui marche", "class": "sprite-img" }
       ]
     },
     {
