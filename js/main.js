@@ -116,3 +116,28 @@ function createProgressBar() {
     },
   }).mount("#barre-progression");
 }
+
+const url = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=1";
+
+async function prochainLancement() {
+  try {
+    const response = await fetch(url);
+    
+    if (!response.ok) {
+      throw new Error(`Lancement introuvable (${response.status})`);
+    }
+    
+    const data = await response.json();
+    console.log(data); // D'abord, regardez ce qui arrive
+    
+    const nomLancement = data.results?.[0]?.name;
+    console.log(nomLancement);
+    
+    return nomLancement; // 1 seule valeur (le nom du prochain lancement)
+  } catch (error) {
+    console.error("Erreur lors de la récupération :", error);
+  }
+}
+
+// Exemple d'appel de la fonction :
+prochainLancement();
