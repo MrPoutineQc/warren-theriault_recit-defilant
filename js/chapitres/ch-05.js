@@ -140,7 +140,7 @@ export function animate(section, chapter) {
     })
 
     .to(blackholeImg, {
-      scale: 5,
+      scale: 0,
       opacity: 0,
       duration: 4,
       ease: "power2.out",

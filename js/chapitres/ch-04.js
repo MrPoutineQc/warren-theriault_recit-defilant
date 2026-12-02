@@ -38,10 +38,12 @@ export function animate(section, chapter) {
     opacity: 0,
   });
 
-  gsap.set([galaxyTitle, galaxySubtitle, galaxyInfo], {
+  gsap.set([galaxyTitle, galaxySubtitle], {
     opacity: 0,
     y: 40,
   });
+
+  gsap.set(".galaxy-info", { yPercent: -50 });
 
   // Timeline d'animation
   const galaxyTimeline = gsap.timeline({
@@ -57,6 +59,7 @@ export function animate(section, chapter) {
     },
   });
 
+  // APPARITION
   galaxyTimeline
     .to(galaxyImg, {
       scale: 1,
@@ -80,8 +83,38 @@ export function animate(section, chapter) {
       duration: 1.5,
     })
     .to(galaxyImg, {
-      rotation: 360,
-      duration: 15,
+      rotation: 960,
+      duration: 100,
       ease: "none",
-    });
+    })
+
+    .to({}, { duration: 5 })
+
+    // DISPARITION
+    .to(galaxyTitle, {
+      opacity: 0,
+      y: 0,
+      duration: 1,
+    })
+
+    .to(galaxySubtitle, {
+      opacity: 0,
+      y: 0,
+      duration: 1,
+    })
+
+    .to(galaxyInfo, {
+      opacity: 0,
+      y: 0,
+      duration: 1.5,
+    })
+
+    .to({}, { duration: 15 })
+
+    .to(galaxyImg, {
+      scale: 0,
+      opacity: 0,
+      duration: 50,
+      ease: "power2.out",
+    })
 }
