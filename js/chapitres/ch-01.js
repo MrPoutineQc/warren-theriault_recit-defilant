@@ -3,20 +3,20 @@ import { gsap, ScrollTrigger } from "../main.js";
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  const [terre1 = {}, terre2 = {}, iss = {}, moon = {}] = chapter.images || [];
+  const [terre1, terre2, iss, moon] = chapter.images;
 
-  const paragraphesHtml = (chapter.paragraphes || [])
+  const allParagraphes = [
+    ...chapter.sections[0].paragraphes,
+    ...chapter.sections[1].paragraphes,
+  ];
+
+  const paragraphesHtml = allParagraphes
     .map((p) => `<p class="earth-narration-step">${p}</p>`)
     .join("");
 
   return `
     <div class="ch-01">
-      <h2>${chapter.sousTitre ?? ""}</h2>
-
-      <h3>${chapter.sections?.[1]?.titreSection ?? ""}</h3>
-      <div class="earth-narrative-stage">
-        ${paragraphesHtml}
-      </div>
+      <h2>${chapter.sousTitre}</h2>
 
       <img src="${terre1.src}" alt="${terre1.alt}" class="${terre1.class}" />
       <img src="${terre2.src}" alt="${terre2.alt}" class="${terre2.class}" />
@@ -42,6 +42,10 @@ export function createMedia(chapter) {
       </div>
 
       <img src="${moon.src}" alt="${moon.alt}" class="${moon.class}" />
+
+      <div class="earth-narrative-stage">
+        ${paragraphesHtml}
+      </div>
     </div>
   `;
 }
@@ -51,42 +55,94 @@ export function animate(section, chapter) {
   const rightDoor = section.querySelector(".rightDoor");
   const doors = section.querySelector(".doors");
   const issImg = section.querySelector(".iss-img");
+  const earthImg1 = section.querySelector(".earth-img");
   const earthImg2 = section.querySelector(".earth-img2");
   const moonImg = section.querySelector(".moon-img");
+  const title = section.querySelector(".ch-01 h2");
+  const steps = section.querySelectorAll(".earth-narration-step");
 
-  // Ensure initial hidden state for ISS before doors close
-  gsap.set(issImg, { opacity: 0 });
+  if (!section || !leftDoor || !rightDoor) return;
 
   const doorTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: section,
       pin: true,
       start: "top top",
-      end: "+=1000%",
+      end: "+=800%",
       scrub: true,
       pinSpacing: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      markers: true, // Remove in production
     },
   });
 
+  // 1. Fermeture du sas et voyage orbital
   doorTimeline
-    // 1. Close airlock doors
-    .fromTo(leftDoor, { xPercent: -100 }, { xPercent: 0, ease: "none", duration: 3 })
-    .fromTo(rightDoor, { xPercent: 100 }, { xPercent: 0, ease: "none", duration: 3 }, "<")
-
-    // 2. Swap background scene behind closed doors
-    .set(section.querySelectorAll(".earth-img, .ch-01 h2"), { opacity: 0 })
+    .fromTo(
+      leftDoor,
+      { xPercent: -100 },
+      { xPercent: 0, ease: "none", duration: 3 },
+      "debut"
+    )
+    .fromTo(
+      rightDoor,
+      { xPercent: 100 },
+      { xPercent: 0, ease: "none", duration: 3 },
+      "debut"
+    )
+    .set([earthImg1, title], { opacity: 0 })
     .set(issImg, { opacity: 1 })
-    .to({}, { duration: 3 }) // Hold closed briefly
+    .to({}, { duration: 1.5 })
+    .to(
+      doors,
+      {
+        scale: 0.01,
+        opacity: 0,
+        duration: 4,
+      },
+      "voyage"
+    )
+    .to(
+      issImg,
+      { scale: 0.3, duration: 4 },
+      "voyage"
+    )
+    .to(earthImg2, { xPercent: -150, duration: 5 }, "voyage+=1")
+    .to(moonImg, { xPercent: -300, duration: 4 }, "voyage+=3");
 
-    // 3. Zoom out from airlock to reveal ISS
-    .to(doors, { scale: 0.01, opacity: 0, duration: 5 })
-    .to(issImg, { scale: 0.3, duration: 5 }, "<")
+  // 2. Apparition et disparition des paragraphes (identique à ch-02)
+  steps.forEach((step, index) => {
+    const startTime = index * 2;
+    doorTimeline.fromTo(
+      step,
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+      `debut+=${startTime}`
+    );
 
-    // 4. Transition past second Earth view to the Moon
-    .to(earthImg2, { xPercent: -150, duration: 5 })
-    .to(moonImg, { xPercent: -300, duration: 3 })
-    .to([moonImg, issImg], { opacity: 0, duration: 3 });
+    if (index < steps.length - 1) {
+      doorTimeline.to(
+        step,
+        { opacity: 0, y: -20, duration: 0.5, ease: "power2.in" },
+        `debut+=${startTime + 1.4}`
+      );
+    }
+  });
+
+  // 3. Disparition finale vers le bas (identique à ch-02)
+  doorTimeline
+    .to([moonImg, issImg], {
+      opacity: 0,
+      yPercent: 100,
+      duration: 3,
+    })
+    .to(
+      steps,
+      {
+        opacity: 0,
+        yPercent: 100,
+        duration: 3,
+      },
+      "<"
+    );
 }
