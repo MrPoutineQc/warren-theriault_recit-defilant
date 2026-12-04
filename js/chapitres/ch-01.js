@@ -3,24 +3,20 @@ import { gsap, ScrollTrigger } from "../main.js";
 gsap.registerPlugin(ScrollTrigger);
 
 export function createMedia(chapter) {
-  const [terre1, terre2, iss, moon] = chapter.images;
+  const [terre1 = {}, terre2 = {}, iss = {}, moon = {}] = chapter.images || [];
 
-  const paragraphesPart1 = chapter.sections[0].paragraphes
-    .map((p, index) => `<p${index === 0 ? ' class="ch-01-txt-1"' : ""}>${p}</p>`)
-    .join("");
-
-  const paragraphesPart2 = chapter.sections[1].paragraphes
-    .map((p) => `<p>${p}</p>`)
+  const paragraphesHtml = (chapter.paragraphes || [])
+    .map((p) => `<p class="earth-narration-step">${p}</p>`)
     .join("");
 
   return `
     <div class="ch-01">
-      <h2>${chapter.sousTitre}</h2>
+      <h2>${chapter.sousTitre ?? ""}</h2>
 
-      ${paragraphesPart1}
-
-      <h3>${chapter.sections[1].titreSection}</h3>
-      ${paragraphesPart2}
+      <h3>${chapter.sections?.[1]?.titreSection ?? ""}</h3>
+      <div class="earth-narrative-stage">
+        ${paragraphesHtml}
+      </div>
 
       <img src="${terre1.src}" alt="${terre1.alt}" class="${terre1.class}" />
       <img src="${terre2.src}" alt="${terre2.alt}" class="${terre2.class}" />
@@ -51,9 +47,19 @@ export function createMedia(chapter) {
 }
 
 export function animate(section, chapter) {
+  const leftDoor = section.querySelector(".leftDoor");
+  const rightDoor = section.querySelector(".rightDoor");
+  const doors = section.querySelector(".doors");
+  const issImg = section.querySelector(".iss-img");
+  const earthImg2 = section.querySelector(".earth-img2");
+  const moonImg = section.querySelector(".moon-img");
+
+  // Ensure initial hidden state for ISS before doors close
+  gsap.set(issImg, { opacity: 0 });
+
   const doorTimeline = gsap.timeline({
     scrollTrigger: {
-      trigger: section, // Utilisez directement section (#ch-01)
+      trigger: section,
       pin: true,
       start: "top top",
       end: "+=1000%",
@@ -61,41 +67,26 @@ export function animate(section, chapter) {
       pinSpacing: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      markers: true,
+      markers: true, // Remove in production
     },
   });
 
   doorTimeline
-    .fromTo(
-      section.querySelector(".leftDoor"),
-      { xPercent: -100 },
-      { xPercent: 0, ease: "none", duration: 3 }
-    )
-    .fromTo(
-      section.querySelector(".rightDoor"),
-      { xPercent: 100 },
-      { xPercent: 0, ease: "none", duration: 3 },
-      "<"
-    )
+    // 1. Close airlock doors
+    .fromTo(leftDoor, { xPercent: -100 }, { xPercent: 0, ease: "none", duration: 3 })
+    .fromTo(rightDoor, { xPercent: 100 }, { xPercent: 0, ease: "none", duration: 3 }, "<")
+
+    // 2. Swap background scene behind closed doors
     .set(section.querySelectorAll(".earth-img, .ch-01 h2"), { opacity: 0 })
-    .set(section.querySelector(".iss-img"), { opacity: 1 })
-    .to({}, { duration: 3 })
-    .to(section.querySelector(".doors"), {
-      scale: 0.01,
-      opacity: 0,
-      duration: 5,
-    })
-    .to(
-      section.querySelector(".iss-img"),
-      { scale: 0.3, duration: 5 },
-      "<"
-    )
-    .to(section.querySelector(".doors"), { opacity: 0, duration: 3 })
-    .to(section.querySelector(".earth-img2"), { xPercent: -150, duration: 5 })
-    .to(section.querySelector(".doors"), { xPercent: -10, duration: 2 })
-    .to(section.querySelector(".moon-img"), { xPercent: -300, duration: 3 })
-    .to(section.querySelectorAll(".moon-img, .doors, .iss-img"), {
-      opacity: 0,
-      duration: 3,
-    });
+    .set(issImg, { opacity: 1 })
+    .to({}, { duration: 3 }) // Hold closed briefly
+
+    // 3. Zoom out from airlock to reveal ISS
+    .to(doors, { scale: 0.01, opacity: 0, duration: 5 })
+    .to(issImg, { scale: 0.3, duration: 5 }, "<")
+
+    // 4. Transition past second Earth view to the Moon
+    .to(earthImg2, { xPercent: -150, duration: 5 })
+    .to(moonImg, { xPercent: -300, duration: 3 })
+    .to([moonImg, issImg], { opacity: 0, duration: 3 });
 }
