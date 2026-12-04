@@ -76,7 +76,7 @@
       "etiquette": "Voie lactée",
       "texte": "La Voie lactée est née il y a environ 13,6 milliards d’années, peu après le Big Bang. Sous l’effet de la gravité, d’immenses nuages de gaz et de poussières se sont regroupés pour former les premières étoiles, puis de petites galaxies. Au fil de temps, ces galaxies ont fusionné pour donner naissance à notre galaxie spirale, qui contient aujourd’hui des centaines de milliards d’étoiles. En son centre se trouve Sagittarius A*, un trou noir supermassif. Il y a 4,6 milliards d’années, notre Soleil et notre système solaire se sont formés dans l’un de ses bras spiraux.",
       "images": [
-        { "src": "/assets/images/galaxie.png", "alt": "", "class": "galaxy-img" }
+        { "src": "./assets/images/galaxie.png", "alt": "", "class": "galaxy-img" }
       ]
     },
     {
@@ -91,7 +91,7 @@
         "canvasId": "blackholeChart"
       },
       "images": [
-        { "src": "/assets/images/trou-noir.png", "alt": "Trou noir Sagittarius A*", "class": "blackhole-img" }
+        { "src": "./assets/images/trou-noir.png", "alt": "Trou noir Sagittarius A*", "class": "blackhole-img" }
       ]
     },
     {
