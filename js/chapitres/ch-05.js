@@ -1,9 +1,14 @@
+// Permet d'importer les modules gsap et ScrollTrigger depuis le fichier main.js
 import { gsap, ScrollTrigger } from "../main.js";
+
+// Permet d'importer les modules Chart et registerables depuis le CDN de Chart.js
 import { Chart, registerables } from "https://cdn.jsdelivr.net/npm/chart.js@4.6.1/+esm";
 
+// Enregistrer le plugin ScrollTrigger et les composants de Chart.js
 Chart.register(...registerables);
 gsap.registerPlugin(ScrollTrigger);
 
+// Permet de créer le contenu HTML pour le chapitre 5
 export function createMedia(chapter) {
   const [blackholeImg] = chapter.images;
 
@@ -29,13 +34,15 @@ export function createMedia(chapter) {
   `;
 }
 
+// Cette fonction crée une animation, elle prend en paramètre la section et le chapitre.
 export function animate(section, chapter) {
   const blackholeImg = section.querySelector(".blackhole-img");
   const blackholeTitle = section.querySelector(".blackhole-title");
   const blackholeSubtitle = section.querySelector(".blackhole-subtitle");
   const blackholeChart = section.querySelector(".blackhole-chart");
   const ctx = section.querySelector("#blackholeChart");
-
+  
+  // Cette condition permet de savoir si l'image du trou noir n'existe pas, alors on quitte la fonction pour éviter les erreurs
   if (!blackholeImg) return;
 
   // État initial
@@ -152,7 +159,8 @@ export function animate(section, chapter) {
   // --- INITIALISATION DU GRAPHIQUE CHART.JS ---
   if (ctx) {
     const styles = getComputedStyle(document.documentElement);
-    const getVar = (name) => styles.getPropertyValue(name).trim();
+    // Cette constance permet de récupérer les variables CSS dans le fichier styles.css pour les utiliser dans le graphique Chart.js
+    const getVar = (value) => styles.getPropertyValue(value).trim();
 
     new Chart(ctx, {
       type: "bar",

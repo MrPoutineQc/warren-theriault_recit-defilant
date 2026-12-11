@@ -1,7 +1,10 @@
+// Permet d'importer les modules gsap et ScrollTrigger depuis le fichier main.js
 import { gsap, ScrollTrigger } from "../main.js";
 
+// Enregistrer le plugin ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
+// Permet de créer le contenu HTML pour le chapitre 6
 export function createMedia(chapter) {
   return `<div class="ch-06">
       <!-- Informations -->
@@ -19,18 +22,22 @@ export function createMedia(chapter) {
   `;
 }
 
+// Cette fonction crée une animation, elle prend en paramètre la section et le chapitre.
 export function animate(section, chapter) {
   const universeTitle = section.querySelector(".universe-title");
   const universeFinal = section.querySelector(".universe-final");
   const universeFinalText = section.querySelector(".universe-final-text");
 
+    // Cette condition permet de savoir si le titre de l'univers n'existe pas, alors on quitte la fonction pour éviter les erreurs
   if (!universeTitle) return;
 
+  // État initial ciblé dans la section
   gsap.set([universeTitle, universeFinalText], {
     opacity: 0,
     y: 40,
   });
 
+  // Timeline d'animation
   const universeTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: section,

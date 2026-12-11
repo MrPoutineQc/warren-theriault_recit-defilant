@@ -23,7 +23,9 @@
     </nav>
   </div>
 
+  <!-- html de la barre de progression -->
   <div id="barre-progression" v-cloak>
+    <!-- Le style ici permet de modifier la largeur de la barre de progression en fonction d'où l'utilisateur est dans la page -->
     <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
   </div>
 

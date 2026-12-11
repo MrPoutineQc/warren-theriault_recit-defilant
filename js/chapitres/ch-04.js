@@ -1,7 +1,10 @@
+// Permet d'importer les modules gsap et ScrollTrigger depuis le fichier main.js
 import { gsap, ScrollTrigger } from "../main.js";
 
+// Enregistrer le plugin ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
+// Permet de créer le contenu HTML pour le chapitre 4
 export function createMedia(chapter) {
   const [galaxyImg] = chapter.images;
 
@@ -23,12 +26,14 @@ export function createMedia(chapter) {
   `;
 }
 
+// Cette fonction crée une animation, elle prend en paramètre la section et le chapitre.
 export function animate(section, chapter) {
   const galaxyImg = section.querySelector(".galaxy-img");
   const galaxyTitle = section.querySelector(".galaxy-title");
   const galaxySubtitle = section.querySelector(".galaxy-subtitle");
   const galaxyInfo = section.querySelector(".galaxy-info");
 
+  // Cette condition permet de savoir si l'image de la galaxie n'existe pas, alors on quitte la fonction pour éviter les erreurs
   if (!galaxyImg) return;
 
   // État initial ciblé dans la section

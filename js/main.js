@@ -8,9 +8,11 @@ import { ScrollTrigger } from "https://esm.sh/gsap@3.12.5/ScrollTrigger";
 import { ScrollToPlugin } from "https://esm.sh/gsap@3.12.5/ScrollToPlugin";
 import { TextPlugin } from "https://esm.sh/gsap@3.12.5/TextPlugin";
 
+// Enregistrer les plugins GSAP et les composants de Chart.js
 Chart.register(...registerables);
 gsap.registerPlugin(Flip, MotionPathPlugin, Observer, ScrollTrigger, ScrollToPlugin, TextPlugin);
 
+// Permet d'exporter les différents modules pour les plugins GSAP
 export { gsap, Flip, MotionPathPlugin, Observer, ScrollTrigger, ScrollToPlugin, TextPlugin, Chart };
 export default gsap;
 
@@ -46,7 +48,7 @@ async function init() {
   chapters.forEach((chapter, index) => {
     console.log(index + 1, chapter.titre);
   });
-  
+
 
   // Étape 5 : Titres + contenu généré par chaque module
   document.querySelector("#recit").innerHTML = chapters
@@ -70,18 +72,24 @@ async function init() {
 init();
 
 // ----- Particules & Vue.js (inchangés) ----- //
+
+// permet de charger le fichier JSON de configuration pour les particules
 particlesJS.load("particles-js", "data/particles.json");
 
+// Cette fonction crée la navigation, elle prend en paramètre le tableau des chapitres.
 function createNavigation(chaptersArr) {
   return Vue.createApp({
+    // Permet de stocker les chapitres et l'index du chapitre actif dans les données de l'application Vue.js.
     data() {
       return { chapters: chaptersArr, activeChapterIndex: 0 };
     },
     methods: {
+      // Cette méthode permet de faire défiler la page jusqu'à l'élément avec l'ID spécifié.
       goTo(id) {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         document.getElementById(id).scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
       },
+      // Cette méthode met à jour l'index du chapitre actif en fonction de la position de défilement de la fenêtre.
       updateActive() {
         const middle = window.innerHeight / 2;
         this.chapters.forEach((chapter, index) => {
@@ -92,6 +100,7 @@ function createNavigation(chaptersArr) {
         });
       },
     },
+    // Cette méthode ajoute un écouteur d'événement pour le défilement de la fenêtre et appelle la méthode "updateActive" pour mettre à jour l'index du chapitre actif.
     mounted() {
       window.addEventListener("scroll", this.updateActive);
       this.updateActive();
@@ -99,17 +108,20 @@ function createNavigation(chaptersArr) {
   }).mount("#navigation");
 }
 
+// Cette fonction crée la barre de progression.
 function createProgressBar() {
   return Vue.createApp({
     data() {
       return { progress: 0 };
     },
+    // Cette méthode calcule la progression du défilement de la page et met à jour la propriété "progress" en conséquence.
     methods: {
       updateProgress() {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         this.progress = max > 0 ? window.scrollY / max : 0;
       },
     },
+    // Cette méthode ajoute un écouteur d'événement pour le défilement de la fenêtre et appelle la méthode "updateProgress" pour mettre à jour la progression.
     mounted() {
       window.addEventListener("scroll", this.updateProgress);
       this.updateProgress();
@@ -117,22 +129,23 @@ function createProgressBar() {
   }).mount("#barre-progression");
 }
 
+
 const url = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=1";
 
 async function prochainLancement() {
   try {
     const response = await fetch(url);
-    
+
     if (!response.ok) {
       throw new Error(`Lancement introuvable (${response.status})`);
     }
-    
+
     const data = await response.json();
     console.log(data); // D'abord, regardez ce qui arrive
-    
+
     const nomLancement = data.results?.[0]?.name;
     console.log(nomLancement);
-    
+
     return nomLancement; // 1 seule valeur (le nom du prochain lancement)
   } catch (error) {
     console.error("Erreur lors de la récupération :", error);
