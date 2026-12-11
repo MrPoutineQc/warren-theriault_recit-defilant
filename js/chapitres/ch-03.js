@@ -38,15 +38,15 @@ export function createMedia(chapter) {
           </button>
 
           <button type="button" class="planet-btn venus" data-planet="venus" aria-label="Vénus">
-            <img src="./assets/images/chapitres/ch-03/venus.png" alt="Vénus" width="68" height="68" />
+            <img src="./assets/images/chapitres/ch-03/venus.webp" alt="Vénus" width="68" height="68" />
           </button>
 
           <button type="button" class="planet-btn earth-planet" data-planet="terre" aria-label="Terre">
-            <img src="./assets/images/chapitres/ch-03/terre.png" alt="Terre" width="90" height="90" />
+            <img src="./assets/images/chapitres/ch-03/terre.webp" alt="Terre" width="90" height="90" />
           </button>
 
           <button type="button" class="planet-btn mars" data-planet="mars" aria-label="Mars">
-            <img src="./assets/images/chapitres/ch-03/mars.png" alt="Mars" width="60" height="60" />
+            <img src="./assets/images/chapitres/ch-03/mars.webp" alt="Mars" width="60" height="60" />
           </button>
 
           <button type="button" class="planet-btn jupiter" data-planet="jupiter" aria-label="Jupiter">
@@ -54,15 +54,15 @@ export function createMedia(chapter) {
           </button>
 
           <button type="button" class="planet-btn saturn" data-planet="saturne" aria-label="Saturne">
-            <img src="./assets/images/chapitres/ch-03/saturne.png" alt="Saturne" width="230" height="135" />
+            <img src="./assets/images/chapitres/ch-03/saturne.webp" alt="Saturne" width="230" height="135" />
           </button>
 
           <button type="button" class="planet-btn uranus" data-planet="uranus" aria-label="Uranus">
-            <img src="./assets/images/chapitres/ch-03/uranus.png" alt="Uranus" width="84" height="84" />
+            <img src="./assets/images/chapitres/ch-03/uranus.webp" alt="Uranus" width="84" height="84" />
           </button>
 
           <button type="button" class="planet-btn neptune" data-planet="neptune" aria-label="Neptune">
-            <img src="./assets/images/chapitres/ch-03/neptune.png" alt="Neptune" width="82" height="82" />
+            <img src="./assets/images/chapitres/ch-03/neptune.webp" alt="Neptune" width="82" height="82" />
           </button>
         </div>
 
