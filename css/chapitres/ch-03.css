@@ -254,6 +254,7 @@
 
 @media (max-width: 1024px) {
   .solar-hero {
+    box-sizing: border-box; /* le padding ne s'ajoute plus à la largeur/hauteur */
     min-height: 100vh;
     min-height: 100svh;
   }
@@ -289,7 +290,7 @@
     height: 100vh;
     height: 100svh;
     min-height: 0;
-    padding: 2.5rem 1rem 9rem;
+    padding: 2.5rem 1rem 8rem;
   }
 
   .solar-lineup {
