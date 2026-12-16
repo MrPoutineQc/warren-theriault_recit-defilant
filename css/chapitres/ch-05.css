@@ -117,3 +117,87 @@
         }
     }
 }
+
+
+/* RESPONSIVE */
+
+/* Tablette */
+@media (max-width: 1024px) {
+    .blackhole,
+    .blackhole .ch-05 {
+        height: 100svh;
+    }
+
+    .blackhole .blackhole-title {
+        box-sizing: border-box;
+        padding: 0 1rem;
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    .blackhole .blackhole-subtitle {
+        box-sizing: border-box;
+        padding: 0 1rem;
+        font-size: 1.25rem;
+    }
+
+    .blackhole .blackhole-wrap .blackhole-img {
+        width: 65vw;
+    }
+
+    .blackhole .blackhole-chart .blackhole-chart-wrap {
+        width: 90vw;
+    }
+    .blackhole .ch-05 {
+        box-sizing: border-box;
+        padding-top: 8vh;
+    }
+
+    .blackhole .blackhole-title,
+    .blackhole .blackhole-subtitle {
+        position: relative;
+        top: 0;
+    }
+
+    .blackhole .blackhole-subtitle {
+        margin: 0.5rem 0 0;
+    }
+
+    .blackhole .blackhole-wrap,
+    .blackhole .blackhole-chart {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .blackhole .blackhole-title {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+
+    .blackhole .blackhole-subtitle {
+        font-size: 1rem;
+    }
+
+    .blackhole .blackhole-wrap .blackhole-img {
+        width: 95vw;
+    }
+
+    .blackhole .blackhole-chart h2 {
+        font-size: 1.25rem;
+        text-align: center;
+    }
+
+    .blackhole .blackhole-chart .blackhole-description {
+        margin: 0 1rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .blackhole .blackhole-chart .blackhole-chart-wrap {
+        width: 94vw;
+        height: 45vh;
+        aspect-ratio: auto;
+    }
+}

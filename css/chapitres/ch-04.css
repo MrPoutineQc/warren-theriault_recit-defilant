@@ -107,3 +107,92 @@
         filter: drop-shadow(0 0 10px rgba(185, 205, 240, 0.28));
     }
 }
+
+
+/* RESPONSIVE */
+
+/* Tablette */
+@media (max-width: 1024px) {
+    .galaxy,
+    .galaxy .ch-04 {
+        height: 100svh;
+    }
+
+    .galaxy .galaxy-title {
+        box-sizing: border-box;
+        padding: 0 1rem;
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    .galaxy .galaxy-subtitle {
+        box-sizing: border-box;
+        padding: 0 1rem;
+        font-size: 1.25rem;
+    }
+
+    .galaxy .galaxy-info {
+        width: 36vw;
+    }
+
+    .galaxy .galaxy-info .galaxy-info-text {
+        font-size: 1rem;
+        text-align: left;
+    }
+
+    .galaxy .galaxy-wrap .galaxy-img {
+        width: 55vw;
+    }
+    .galaxy .ch-04 {
+        box-sizing: border-box;
+        padding-top: 8vh;
+    }
+
+    .galaxy .galaxy-title,
+    .galaxy .galaxy-subtitle {
+        position: relative;
+        top: 0;
+    }
+
+    .galaxy .galaxy-subtitle {
+        margin: 0.5rem 0 0;
+    }
+
+    .galaxy .galaxy-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .galaxy .galaxy-title {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+
+    .galaxy .galaxy-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Le texte passe au bas de l'écran */
+    .galaxy .galaxy-info {
+        top: auto;
+        bottom: 1.5rem;
+        left: 1rem;
+        right: 1rem;
+        width: auto;
+        transform: none !important; /* annule le centrage appliqué par GSAP */
+    }
+
+    .galaxy .galaxy-info .galaxy-info-text {
+        padding: 0.875rem 1rem;
+        font-size: 0.9rem;
+        line-height: 1.45;
+        background: var(--ui-bg);
+    }
+
+    .galaxy .galaxy-wrap .galaxy-img {
+        width: 95vw;
+    }
+}
