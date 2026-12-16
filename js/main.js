@@ -27,12 +27,14 @@ import * as ch06 from "./chapitres/ch-06.js";
 const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06];
 
 async function loadChapters() {
-  const response = await fetch("data/data.json");
-  const data = await response.json();
-  console.log(data.chapters);
-  return data.chapters;
+  const response = await fetch("data/data.json"); // attend que le json soit load
+  const data = await response.json();  // attend le json
+  console.log(data.chapters);  // regarde si le json est load
+  return data.chapters; // retourne les données des chapitres
 }
 
+
+// Création des chapitres
 function createChapter(chapter, chapterModule) {
   return `
     <section id="${chapter.id}" class="chapitre ${chapter.classe}">
@@ -43,7 +45,7 @@ function createChapter(chapter, chapterModule) {
 }
 
 async function init() {
-  const chapters = await loadChapters();
+  const chapters = await loadChapters();  // attend que les chapitres load
 
   chapters.forEach((chapter, index) => {
     console.log(index + 1, chapter.titre);
@@ -51,7 +53,7 @@ async function init() {
 
 
   // Étape 5 : Titres + contenu généré par chaque module
-  document.querySelector("#recit").innerHTML = chapters
+  document.querySelector("#recit").innerHTML = chapters  // Écrit les données du json
     .map((chapter, i) => createChapter(chapter, chapterModules[i]))
     .join("");
 
