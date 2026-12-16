@@ -256,3 +256,103 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(6px);
 }
+
+/* =====================================================
+   RESPONSIVE : 1024px (tablette) et 768px (mobile)
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  /* Hauteur stable (barre d'adresse mobile) */
+  .earth,
+  .ch-01,
+  .sas-frame {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .ch-01 h2 {
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 1rem;
+    text-align: center;
+    margin-top: clamp(70px, 12vh, 100px);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  .earth-img2 {
+    width: 55%;
+  }
+
+  /* La Lune démarre hors écran proportionnellement à la largeur */
+  .moon-img {
+    right: -28vw;
+  }
+
+  .window-half {
+    --w: clamp(30px, 3.5vw, 45px);
+    width: var(--w);
+    height: calc(var(--w) * 2);
+  }
+
+  .hazard-stripe {
+    height: 14px;
+  }
+
+  .earth-narrative-stage {
+    width: calc(100% - 2rem);
+    box-sizing: border-box;
+  }
+
+  .earth-narration-step {
+    position: relative;
+  }
+}
+
+@media (max-width: 768px) {
+  .ch-01 h2 {
+    font-size: clamp(1.6rem, 8vw, 2.4rem);
+  }
+
+  .earth-img2 {
+    width: 70%;
+  }
+
+  .moon-img {
+    width: 26%;
+    right: -49vw;
+  }
+
+  .sas-frame {
+    border-width: 6px;
+  }
+
+  .window-half {
+    --w: 28px;
+  }
+
+  .hazard-stripe {
+    height: 10px;
+  }
+
+  .door-panel .hazard-stripe:first-child {
+    top: 24px;
+  }
+
+  .sas-light {
+    top: 10px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .earth-narrative-stage {
+    bottom: 24px;
+  }
+
+  .earth-narration-step {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 0.75rem 1rem;
+  }
+}

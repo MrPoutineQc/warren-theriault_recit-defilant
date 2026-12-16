@@ -65,3 +65,54 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(6px);
 }
+
+/* =====================================================
+   RESPONSIVE : 1024px (tablette) et 768px (mobile)
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .chapitre.moon {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .moon-stage {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  /* Astronaute : même ratio (280 x 460), taille fluide.
+     Max 22vw pour que sa marche (xPercent -200 -> +100 en JS)
+     reste toujours dans l'écran. */
+  .sprite-container {
+    --sprite-w: min(22vw, 32vh, 280px);
+    width: var(--sprite-w);
+    height: calc(var(--sprite-w) * 1.643);
+  }
+
+  .moon-narrative-stage {
+    width: calc(100% - 2rem);
+    box-sizing: border-box;
+    z-index: 20;
+  }
+
+  .moon-narration-step {
+    position: relative;
+  }
+}
+
+@media (max-width: 768px) {
+  .sprite-container {
+    bottom: 30%;
+  }
+
+  .moon-narrative-stage {
+    bottom: 24px;
+  }
+
+  .moon-narration-step {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 0.75rem 1rem;
+  }
+}
