@@ -247,3 +247,114 @@
   padding: 0;
   cursor: pointer;
 }
+
+/* =====================================================
+   RESPONSIVE : 1024px (tablette) et 768px (mobile)
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .solar-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* Panneau d'info : hauteur selon le contenu, jamais plus large que l'écran */
+  .planet-card {
+    width: min(340px, calc(100vw - 2rem));
+    height: auto;
+    box-sizing: border-box;
+    max-height: calc(100svh - 3rem);
+    overflow-y: auto;
+  }
+
+  .planet-card p {
+    position: static; /* neutralise la règle globale "p { position: absolute }" */
+    width: auto;
+  }
+
+  .solar-narrative-stage {
+    width: calc(100% - 2rem);
+    box-sizing: border-box;
+  }
+
+  .solar-narration-step {
+    position: relative;
+  }
+}
+
+@media (max-width: 768px) {
+  /* La scène fait exactement la hauteur de l'écran :
+     le texte narratif (en bas) reste donc toujours visible pendant le pin */
+  .solar-hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding: 2.5rem 1rem 9rem;
+  }
+
+  .solar-lineup {
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0 1rem;
+  }
+
+  /* Le Soleil n'est plus coupé à gauche : il ouvre la liste, centré */
+  .planet-btn.sun {
+    position: static;
+    transform: none;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .planet-btn.sun img {
+    width: min(26vw, 110px);
+  }
+
+  .planet-btn.sun:hover,
+  .planet-btn.sun:focus-visible,
+  .planet-btn.sun.is-active {
+    transform: scale(1.04);
+  }
+
+  .planet-btn.mercury      { width: clamp(22px, 7vw, 40px);   min-width: 0; }
+  .planet-btn.venus        { width: clamp(30px, 10vw, 60px);  min-width: 0; }
+  .planet-btn.earth-planet { width: clamp(34px, 11vw, 66px);  min-width: 0; }
+  .planet-btn.mars         { width: clamp(28px, 9vw, 56px);   min-width: 0; }
+  .planet-btn.jupiter      { width: clamp(60px, 19vw, 120px); min-width: 0; }
+  .planet-btn.saturn       { width: clamp(80px, 25vw, 160px); min-width: 0; }
+  .planet-btn.uranus       { width: clamp(34px, 11vw, 66px);  min-width: 0; }
+  .planet-btn.neptune      { width: clamp(34px, 11vw, 66px);  min-width: 0; }
+
+  .solar-narrative-stage {
+    bottom: 1rem;
+  }
+
+  .solar-narration-step {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    padding: 0.7rem 1rem;
+  }
+
+  /* Panneau d'info pleine largeur */
+  .planet-card {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    padding: 1rem 2.25rem 1rem 1rem;
+  }
+
+  .planet-stats {
+    font-size: 0.78rem;
+  }
+
+  .planet-card p {
+    font-size: 0.82rem;
+  }
+}
