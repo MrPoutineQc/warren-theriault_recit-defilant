@@ -60,7 +60,6 @@ export function animate(section, chapter) {
       pin: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      markers: true,
     },
   });
 
