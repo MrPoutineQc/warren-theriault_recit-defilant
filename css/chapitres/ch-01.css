@@ -356,3 +356,94 @@
     padding: 0.75rem 1rem;
   }
 }
+
+
+/* =====================================================
+   PROCHAIN LANCEMENT (API The Space Devs)
+   ===================================================== */
+
+.launch-info {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  z-index: 3;
+  max-width: min(340px, calc(100% - 3rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 1.1rem;
+  color: #e2e8f0;
+  background: rgba(10, 14, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  animation: launchIn 0.8s ease 0.3s backwards;
+}
+
+.launch-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+/* Petit voyant qui pulse */
+.launch-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow: 0 0 8px #7dd3fc;
+  animation: launchPulse 1.6s ease-in-out infinite;
+}
+
+.launch-name {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.launch-date {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.launch-date:empty {
+  display: none;
+}
+
+@keyframes launchIn {
+  from {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes launchPulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 768px) {
+  .launch-info {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.5rem 0.8rem;
+    max-width: calc(100% - 1.5rem);
+  }
+
+  .launch-name {
+    font-size: 0.85rem;
+  }
+
+  .launch-date {
+    font-size: 0.72rem;
+  }
+}
