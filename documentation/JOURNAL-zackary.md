@@ -61,3 +61,13 @@
   - Réponse : Commencer le responsive du site web et finaliser les dernières touches d'animations
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
   - Réponse : Je n'est pas utilisé l'IA pour cette parti.
+
+## Bilan final
+1. Mon plus grand défi dans ce projet, et comment je l'ai surmonté.
+  - Mon plus grand défi était l'utilisation du vue.js, je l'ai surmonté en me documentant avec les notes de cours ainsi que la documentation officielle de l'outil.
+2. Ma plus grande fierté personnelle (un chapitre, une animation, un bout de code), et pourquoi.
+  - Je suis fière d'avoir été capable de créer un effet de perspective avec mon image, j'avais eu une grosse réflexion au début, car je ne savais pas par quoi commencer et après avoir fait mes recherches j'ai pu surmonter ce problème.
+3. Notre collaboration : une chose qui a bien marché en équipe, et une chose que je ferais autrement.
+  - Tout s’est bien passé, rien à changer. Nous travaillons souvent ensemble, alors notre communication est très bonne.
+4. Ce que j'ai appris dans ce projet et que je vais réutiliser.
+  - J'ai appris l'utilisation de vue.js et je crois fort bien le réutiliser par la suite. Cette base pourrait m'aider à apprendre par la suite React, par exemple.
