@@ -26,6 +26,6 @@
 | Le média animable de chacun | tous | dans le dossier `assets` | Nous deux |
 
 ### Crédit
-Images générées par l’intelligence artificielle.
-Site officiel de la NASA pour l'image de la galaxie.
-Fond étoilé créé par [Vincent Garreau](https://vincentgarreau.com/particles.js/).
+- Images générées par l’intelligence artificielle.
+- Site officiel de la NASA pour l'image de la galaxie.
+- Fond étoilé créé par [Vincent Garreau](https://vincentgarreau.com/particles.js/).
