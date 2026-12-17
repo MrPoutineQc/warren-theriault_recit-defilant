@@ -5,12 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function createMedia(chapter) {
   const [terre1, terre2, iss, moon] = chapter.images;
 
-  const allParagraphes = [
-    ...chapter.sections[0].paragraphes,
-    ...chapter.sections[1].paragraphes,
-  ];
-
-  const paragraphesHtml = allParagraphes
+  const paragraphesHtml = chapter.paragraphes
     .map((p) => `<p class="earth-narration-step">${p}</p>`)
     .join("");
 
@@ -72,25 +67,27 @@ export function animate(section, chapter) {
   if (!section || !leftDoor || !rightDoor) return;
 
   // Récupération du prochain lancement via l'API
-  const launchName = launchBox.querySelector(".launch-name");
-  const launchDate = launchBox.querySelector(".launch-date");
+  if (launchBox) {
+    const launchName = launchBox.querySelector(".launch-name");
+    const launchDate = launchBox.querySelector(".launch-date");
 
-  prochainLancement().then((lancement) => {
-    if (!lancement) {
-      launchName.textContent = "Information indisponible";
-      return;
-    }
+    prochainLancement().then((lancement) => {
+      if (!lancement) {
+        launchName.textContent = "Information indisponible";
+        return;
+      }
 
-    launchName.textContent = lancement.nom;
+      launchName.textContent = lancement.nom;
 
-    if (lancement.date) {
-      const date = new Date(lancement.date).toLocaleString("fr-FR", {
-        dateStyle: "long",
-        timeStyle: "short",
-      });
-      launchDate.textContent = `Décollage prévu : ${date}`;
-    }
-  });
+      if (lancement.date) {
+        const date = new Date(lancement.date).toLocaleString("fr-FR", {
+          dateStyle: "long",
+          timeStyle: "short",
+        });
+        launchDate.textContent = `Décollage prévu : ${date}`;
+      }
+    });
+  }
 
   const doorTimeline = gsap.timeline({
     scrollTrigger: {
