@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger } from "../main.js";
+import { gsap, ScrollTrigger, prochainLancement } from "../main.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,6 +17,13 @@ export function createMedia(chapter) {
   return `
     <div class="ch-01">
       <h2>${chapter.sousTitre}</h2>
+
+      <!-- Prochain lancement (API The Space Devs) -->
+      <div class="launch-info" aria-live="polite">
+        <span class="launch-label">Prochain lancement</span>
+        <span class="launch-name">Chargement…</span>
+        <span class="launch-date"></span>
+      </div>
 
       <img src="${terre1.src}" alt="${terre1.alt}" class="${terre1.class}" />
       <img src="${terre2.src}" alt="${terre2.alt}" class="${terre2.class}" />
@@ -60,8 +67,30 @@ export function animate(section, chapter) {
   const moonImg = section.querySelector(".moon-img");
   const title = section.querySelector(".ch-01 h2");
   const steps = section.querySelectorAll(".earth-narration-step");
+  const launchBox = section.querySelector(".launch-info");
 
   if (!section || !leftDoor || !rightDoor) return;
+
+  // Récupération du prochain lancement via l'API
+  const launchName = launchBox.querySelector(".launch-name");
+  const launchDate = launchBox.querySelector(".launch-date");
+
+  prochainLancement().then((lancement) => {
+    if (!lancement) {
+      launchName.textContent = "Information indisponible";
+      return;
+    }
+
+    launchName.textContent = lancement.nom;
+
+    if (lancement.date) {
+      const date = new Date(lancement.date).toLocaleString("fr-FR", {
+        dateStyle: "long",
+        timeStyle: "short",
+      });
+      launchDate.textContent = `Décollage prévu : ${date}`;
+    }
+  });
 
   const doorTimeline = gsap.timeline({
     scrollTrigger: {
@@ -90,7 +119,7 @@ export function animate(section, chapter) {
       { xPercent: 0, ease: "none", duration: 3 },
       "debut"
     )
-    .set([earthImg1, title], { opacity: 0 })
+    .set([earthImg1, title, launchBox], { opacity: 0 })
     .set(issImg, { opacity: 1 })
     .to({}, { duration: 1.5 })
     .to(

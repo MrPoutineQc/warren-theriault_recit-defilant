@@ -133,7 +133,7 @@ function createProgressBar() {
 
 const url = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=1";
 
-async function prochainLancement() {
+export async function prochainLancement() {
   try {
     const response = await fetch(url);
 
@@ -142,16 +142,16 @@ async function prochainLancement() {
     }
 
     const data = await response.json();
-    console.log(data); // D'abord, regardez ce qui arrive
+    const lancement = data.results?.[0];
 
-    const nomLancement = data.results?.[0]?.name;
-    console.log(nomLancement);
+    if (!lancement) {
+      throw new Error("Aucun lancement à venir");
+    }
 
-    return nomLancement; // 1 seule valeur (le nom du prochain lancement)
+    // Le nom du prochain lancement + sa date prévue (format ISO)
+    return { nom: lancement.name, date: lancement.net };
   } catch (error) {
     console.error("Erreur lors de la récupération :", error);
+    return null;
   }
 }
-
-// Exemple d'appel de la fonction :
-prochainLancement();

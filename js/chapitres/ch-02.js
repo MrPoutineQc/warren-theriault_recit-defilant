@@ -16,7 +16,6 @@ export function createMedia(chapter) {
 
   return `
     <div class="moon-stage">
-      <h2>${chapter.sousTitre}</h2>
 
       <img src="${lune.src}" alt="${lune.alt}" class="${lune.class}" />
       
