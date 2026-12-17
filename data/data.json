@@ -104,7 +104,7 @@
       "etiquette": "Sagittarius A*",
       "graphique": {
         "titre": "Rayon de Schwarzschild",
-        "description": "Le rayon de Schwarzschild représente la limite autour d'un trou noir à partir de laquelle rien, pas même la lumière, ne peut s'échapper.",
+        "description": "Le rayon de Schwarzschild est la distance entre le centre d’un trou noir et sa limite, appelée horizon des événements. Une fois cette limite franchie, rien ne peut ressortir, pas même la lumière. La taille de cette limite dépend de la masse : plus l’objet est lourd, plus le rayon est grand. Ainsi, si le Soleil était écrasé dans une boule de trois kilomètres de rayon, il deviendrait un trou noir. Pour la Terre, il faudrait la réduire à une boule d’environ neuf millimètres de rayon. Cette limite n’est pas solide : c’est le point de non-retour autour du trou noir.",
         "canvasId": "blackholeChart"
       },
       "images": [
